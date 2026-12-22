@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>dev / globe</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;height:100%;background:#04070d;overflow:hidden;font:13px/1.5 -apple-system,"PingFang SC",sans-serif;color:#f4f1ea}
+  #stage{position:fixed;inset:0}
+  #label{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;text-shadow:0 0 12px #04070d}
+  #ui{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  #ui button,#ui select{background:none;border:0;color:inherit;font:inherit;padding:8px 2px;cursor:pointer;opacity:.75}
+  #ui button:hover{opacity:1;color:#ffcf8a}
+  #ui option{color:#000}
+  #stat{margin-left:auto;opacity:.5;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="label"></div>
+<div id="ui">
+  <select id="place" aria-label="place"></select>
+  <button data-do="focus">focus</button><button data-do="dive">dive</button><button data-do="ascend">ascend</button>
+  <button data-do="tour">dive + ascend</button><button data-do="pause">pause</button>
+  <span id="stat"></span>
+</div>
+<script type="module">
+import { createGlobe } from '../src/globe.js';
+
+const M = (id, name, english, country, region, lat, lon) => ({ id, name, english, country, region, lat, lon });
+const MOCK = [
+  M('matterhorn', '马特洪峰', 'Matterhorn', '瑞士', '欧洲', 45.977, 7.659),
+  M('everest', '珠穆朗玛峰', 'Everest', '尼泊尔', '亚洲', 27.988, 86.925),
+  M('guilin', '桂林山水', 'Guilin', '中国', '亚洲', 24.78, 110.49),
+  M('fuji', '富士山', 'Mount Fuji', '日本', '亚洲', 35.361, 138.727),
+  M('halong', '下龙湾', 'Ha Long Bay', '越南', '亚洲', 20.91, 107.18),
+  M('bali', '巴厘岛', 'Bali', '印度尼西亚', '亚洲', -8.41, 115.19),
+  M('giza', '吉萨金字塔', 'Giza', '埃及', '非洲', 29.979, 31.134),
+  M('serengeti', '塞伦盖蒂', 'Serengeti', '坦桑尼亚', '非洲', -2.33, 34.83),
+  M('reykjavik', '冰岛', 'Iceland', '冰岛', '欧洲', 64.15, -19.0),
+  M('grand-canyon', '大峡谷', 'Grand Canyon', '美国', '北美洲', 36.107, -112.113),
+  M('machu-picchu', '马丘比丘', 'Machu Picchu', '秘鲁', '南美洲', -13.163, -72.545),
+  M('uluru', '乌鲁鲁', 'Uluru', '澳大利亚', '大洋洲', -25.344, 131.036),
+  M('antarctica', '南极半岛', 'Antarctic Peninsula', '南极', '南极洲', -64.83, -62.88),
+];
+const real = new URLSearchParams(location.search).has('mock') ? null
+  : await fetch('../data/places.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const places = Array.isArray(real) && real.length ? real : MOCK;
+
+const $ = (s) => document.querySelector(s);
+const sel = $('#place'), label = $('#label');
+for (const p of places) sel.add(new Option(p.name, p.id));
+
+const t0 = performance.now();
+let shown = null;
+const globe = await createGlobe($('#stage'), places, {
+  onSelect: (p) => { sel.value = p.id; globe.focus(p.id); shown = p; },
+  onHover: (p) => { shown = p; },
+  onReady: () => { window.__ready = performance.now() - t0; },
+});
+window.globe = globe; window.places = places;
+
+let paused = false, busy = false;
+$('#ui').addEventListener('click', async (e) => {
+  const act = e.target.dataset?.do;
+  if (!act || busy) return;
+  if (act === 'pause') { paused = !paused; globe.setActive(!paused); return; }
+  busy = true;
+  try {
+    if (act === 'tour') { await globe.dive(sel.value); await new Promise((r) => setTimeout(r, 400)); await globe.ascend(sel.value); }
+    else await globe[act](sel.value);
+  } finally { busy = false; }
+});
+
+let n = 0, since = performance.now();
+(function tick(now) {
+  requestAnimationFrame(tick);
+  n++;
+  if (now - since > 1000) {
+    const i = globe.debug.info();
+    $('#stat').textContent = `${Math.round(n * 1000 / (now - since))} fps · ${i.dpr.toFixed(2)}x · ${i.day?.split('/').pop() ?? ''}`;
+    n = 0; since = now;
+  }
+  const at = shown && globe.project(shown.id);
+  label.style.opacity = at?.visible ? 1 : 0;
+  if (at?.visible) { label.textContent = shown.name; label.style.transform = `translate(${at.x + 16}px,${at.y - 10}px)`; }
+})(since);
+</script>
+</body>
+</html>

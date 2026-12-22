@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panorama viewer · dev</title>
+<link rel="icon" href="data:,">
+<style>
+  html, body { margin: 0; height: 100%; background: #04070d; color: #f4f1ea; overflow: hidden; font: 13px/1.5 system-ui, "PingFang SC", sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  #hud { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; text-shadow: 0 0 12px #04070dcc; pointer-events: none; }
+  #hud > * { pointer-events: auto; }
+  button, select { all: unset; cursor: pointer; opacity: .75; padding: 6px 0; }
+  button:hover, button:focus-visible, select:focus-visible, button[aria-pressed=true] { opacity: 1; color: #ffcf8a; }
+  option { color: #04070d; }
+  #stats { position: fixed; top: 12px; left: 16px; white-space: pre; font: 11px/1.5 ui-monospace, monospace; opacity: .8; text-shadow: 0 0 8px #000; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="stats"></div>
+<div id="hud">
+  <select id="place" aria-label="地点"></select>
+  <button id="replay">重播降落</button>
+  <button id="fade">淡入版</button>
+  <button id="close">关闭</button>
+  <button id="gyro">陀螺仪</button>
+  <span id="sounds"></span>
+  <button id="mute">静音</button>
+</div>
+<script type="module">
+  import { createPano } from '../src/pano.js';
+  import { createAmbience, KINDS } from '../src/audio.js';
+
+  const $ = (id) => document.getElementById(id);
+  const root = new URL('../', location.href);
+  const fix = (p) => ({ ...p, pano: { ...p.pano, ...Object.fromEntries(['preview', 'src', 'hi'].filter((k) => p.pano[k]).map((k) => [k, new URL(p.pano[k], root).href])) } });
+  const list = (url) => fetch(new URL(url, root)).then((r) => (r.ok ? r.json() : []), () => []);
+
+  const samples = await list('dev/sample/places.json');
+  // Listing the directory first avoids a console 404 while the catalog does not exist yet.
+  const dir = await fetch(new URL('data/', root)).then((r) => (r.ok ? r.text() : 'places.json'), () => '');
+  const catalog = dir.includes('places.json') ? await list('data/places.json') : [];
+  const places = [...samples, ...catalog].map(fix);
+  places.forEach((p, i) => $('place').add(new Option(`${p.name} · ${p.english}`, i)));
+
+  const pano = createPano($('stage'));
+  const ambience = createAmbience();
+  let progress = 0, muted = false;
+  pano.onLoadProgress((v) => { progress = v; });
+
+  async function go(i, intro = 'planet', sound = true) {
+    $('place').value = i;
+    if (sound) setSound(places[i].ambience);
+    await pano.open(places[i], { intro });
+    pano.preload(places[(i + 1) % places.length]).catch(() => {});
+  }
+  function setSound(kind) {
+    ambience.unlock();
+    ambience.start(kind);
+    document.querySelectorAll('#sounds button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === kind));
+  }
+
+  for (const kind of KINDS) {
+    const b = document.createElement('button');
+    b.textContent = kind;
+    b.style.marginRight = '10px';
+    b.onclick = () => setSound(kind);
+    $('sounds').append(b);
+  }
+  $('place').onchange = () => go(+$('place').value);
+  $('replay').onclick = () => go(+$('place').value);
+  $('fade').onclick = () => go(+$('place').value, 'fade');
+  $('close').onclick = () => { pano.close(); ambience.stop(); };
+  $('gyro').onclick = async () => {
+    const on = $('gyro').getAttribute('aria-pressed') === 'true';
+    if (on) pano.disableGyro();
+    $('gyro').setAttribute('aria-pressed', on ? false : await pano.enableGyro());
+  };
+  $('mute').onclick = () => { muted = !muted; ambience.setMuted(muted); $('mute').setAttribute('aria-pressed', muted); };
+
+  let frames = [], prev = 0;
+  requestAnimationFrame(function tick(t) {
+    if (prev) frames.push(t - prev);
+    prev = t;
+    if (frames.length >= 60) {
+      const s = pano.debug.state(), sorted = [...frames].sort((a, b) => a - b);
+      $('stats').textContent = `${(1000 * frames.length / frames.reduce((a, b) => a + b)).toFixed(0)} fps  p95 ${sorted[56].toFixed(1)} ms\n`
+        + `yaw ${s.yaw.toFixed(1)}  pitch ${s.pitch.toFixed(1)}  fov ${s.fov.toFixed(0)}\n`
+        + `tier ${s.tier}  ${s.size.join('×')}  load ${(progress * 100).toFixed(0)}%\nsound ${JSON.stringify(ambience.state())}`;
+      frames = [];
+    }
+    requestAnimationFrame(tick);
+  });
+
+  Object.assign(window, { pano, ambience, places, go });
+  const params = new URLSearchParams(location.search);
+  if (!params.has('idle')) go(Math.max(0, places.findIndex((p) => p.id === params.get('place'))));
+</script>
+</body>
+</html>
