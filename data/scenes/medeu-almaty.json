@@ -1,0 +1,6 @@
+{
+ "notes": "Soul: cold, clear, high. Only the wisps of cloud move, and very slowly. Still on purpose: snow, forest, rink, city.",
+ "wind": { "dir": 120, "speed": 0.25 },
+ "sun": { "yaw": 100, "pitch": 4, "strength": 0.3 },
+ "clouds": { "speed": 0.25, "evolve": 0.45 }
+}

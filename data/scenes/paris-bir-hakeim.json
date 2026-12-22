@@ -1,0 +1,16 @@
+{
+ "notes": "Soul: the tower standing in the Seine, its reflection breaking and healing. Only the river moves. Still on purpose: tower, bridge, quays and the clear sky.",
+ "wind": {
+  "dir": 150,
+  "speed": 0.25
+ },
+ "water": {
+  "height": 7,
+  "chop": 0.05,
+  "swell": 0.03,
+  "scale": 1.6,
+  "speed": 0.8,
+  "calm": 0.25,
+  "patches": 0.6
+ }
+}

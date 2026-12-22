@@ -1,0 +1,40 @@
+{
+ "id": "otemma-glacier",
+ "size": [
+  2048,
+  1024
+ ],
+ "aux_b": "snow",
+ "coverage": {
+  "water": 0.0,
+  "sky": 0.4198,
+  "vegetation": 0.0,
+  "emissive": 0.0,
+  "snow": 0.0796
+ },
+ "empty": [
+  "water",
+  "vegetation",
+  "emissive"
+ ],
+ "depth": {
+  "encoding": "R/255 = sqrt(near/distance); 0 = sky/infinite",
+  "gamma": 0.5,
+  "nadirOverNear": 1.13,
+  "note": "relative scale; distance is radial from the camera"
+ },
+ "warnings": [],
+ "overrides": [],
+ "source": {
+  "file": "assets/pano/otemma-glacier.8k.webp",
+  "sha256": "b93bfbde24f8dbac3f76de574645463454e6dd63794558dd7ace7e7ee4906a3e"
+ },
+ "models": {
+  "m2f-ade": "facebook/mask2former-swin-large-ade-semantic@aa25c92404a4",
+  "m2f-coco": "facebook/mask2former-swin-large-coco-panoptic@85b535928a78",
+  "eomt-ade": "tue-mps/eomt-dinov3-ade-semantic-large-512@1d1f172700ab",
+  "depth": "haodongli/DA-2@0d55ccb5e46b"
+ },
+ "pipeline": "1.1",
+ "stamp": "7c6c6906d5f86e01"
+}

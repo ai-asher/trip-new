@@ -1,0 +1,3 @@
+{"note":"v1 (commit a552027), local server, headless Chrome on M3 Max, measured by scratch tools/baseline.mjs",
+ "desktop":{"orbitMs":241,"orbitBytes":1271648,"idle6sBytes":12252200,"diveToGroundMs":8482,"groundBytes":17999052,"fps":120,"worstFrameMs":17},
+ "phone":{"orbitMs":140,"orbitBytes":1271648,"idle6sBytes":4057657,"diveToGroundMs":8470,"groundBytes":6038264,"fps":120,"worstFrameMs":9}}

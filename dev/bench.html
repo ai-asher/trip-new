@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>pano bench</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#04070d;overflow:hidden}#stage{position:fixed;inset:0}</style><div id="stage"></div>
+<script type="module">
+  // Bare page for automated captures: window.pano, window.places.
+  import { createPano } from '../src/pano.js';
+  const root = new URL('../', location.href);
+  window.places = (await fetch(new URL('data/places.json', root)).then((r) => r.json()))
+    .map((p) => ({ ...p, pano: { ...p.pano, ...Object.fromEntries(['preview', 'src', 'hi'].filter((k) => p.pano[k]).map((k) => [k, new URL(p.pano[k], root).href])) } }));
+  window.pano = createPano(document.getElementById('stage'));
+</script>

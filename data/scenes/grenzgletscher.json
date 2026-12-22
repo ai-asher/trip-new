@@ -1,0 +1,23 @@
+{
+ "notes": "Soul: a river of ice that will not move while you watch. Thin cloud slides over; its shadow crosses the glacier very slowly. Still on purpose: ice, rock, the far Matterhorn.",
+ "eye": 60,
+ "wind": {
+  "dir": 200,
+  "speed": 0.25
+ },
+ "sun": {
+  "yaw": 193,
+  "pitch": 27,
+  "strength": 0.3
+ },
+ "clouds": {
+  "speed": 0.2,
+  "evolve": 0.3
+ },
+ "shade": {
+  "strength": 0.26,
+  "scale": 5,
+  "speed": 0.5,
+  "warmth": 0.4
+ }
+}

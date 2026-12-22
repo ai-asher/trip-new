@@ -1,101 +1,203 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Panorama viewer · dev</title>
-<link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene editor</title><link rel="icon" href="data:,">
 <style>
-  html, body { margin: 0; height: 100%; background: #04070d; color: #f4f1ea; overflow: hidden; font: 13px/1.5 system-ui, "PingFang SC", sans-serif; }
-  #stage { position: fixed; inset: 0; }
-  #hud { position: fixed; left: 16px; right: 16px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; text-shadow: 0 0 12px #04070dcc; pointer-events: none; }
-  #hud > * { pointer-events: auto; }
-  button, select { all: unset; cursor: pointer; opacity: .75; padding: 6px 0; }
-  button:hover, button:focus-visible, select:focus-visible, button[aria-pressed=true] { opacity: 1; color: #ffcf8a; }
-  option { color: #04070d; }
-  #stats { position: fixed; top: 12px; left: 16px; white-space: pre; font: 11px/1.5 ui-monospace, monospace; opacity: .8; text-shadow: 0 0 8px #000; pointer-events: none; }
+  :root { color-scheme: dark; --line: #ffffff1c; --dim: #9aa6b5; --hot: #7fd0ff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 1fr 372px; background: #06090f; color: #e8edf3; font: 12px/1.45 ui-sans-serif, system-ui, "PingFang SC", sans-serif; overflow: hidden; }
+  #stage { position: relative; overflow: hidden; }
+  #ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #ink.on { pointer-events: auto; cursor: crosshair; }
+  aside { border-left: 1px solid var(--line); overflow: auto; padding: 10px 12px 60px; }
+  button, select, input[type=text] { font: inherit; color: inherit; background: #ffffff10; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+  button:hover { border-color: var(--hot); } button.on { background: #1d5f86; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 5px 0; flex-wrap: wrap; }
+  .p { display: grid; grid-template-columns: 74px 1fr 46px; gap: 8px; align-items: center; margin: 3px 0; }
+  .p label { color: var(--dim); overflow: hidden; text-overflow: ellipsis; } .p output { text-align: right; font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--hot); }
+  details { border-top: 1px solid var(--line); padding: 6px 0; } summary { cursor: pointer; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+  summary small { color: var(--dim); font-weight: 400; } details p { margin: 4px 0 6px; color: var(--dim); }
+  .mark { border-left: 2px solid var(--line); padding: 2px 0 2px 8px; margin: 5px 0; } .mark.sel { border-color: var(--hot); }
+  #hud { position: absolute; left: 10px; top: 10px; background: #000a; padding: 5px 9px; border-radius: 6px; font-variant-numeric: tabular-nums; pointer-events: none; white-space: pre; }
+  #tip { position: absolute; left: 10px; bottom: 10px; background: #000a; padding: 5px 9px; border-radius: 6px; }
 </style>
 </head>
 <body>
-<div id="stage"></div>
-<div id="stats"></div>
-<div id="hud">
-  <select id="place" aria-label="地点"></select>
-  <button id="replay">重播降落</button>
-  <button id="fade">淡入版</button>
-  <button id="close">关闭</button>
-  <button id="gyro">陀螺仪</button>
-  <span id="sounds"></span>
-  <button id="mute">静音</button>
-</div>
+<div id="stage"><canvas id="ink"></canvas><div id="hud"></div><div id="tip" hidden></div></div>
+<aside>
+  <div class="row"><select id="place" style="flex:1"></select><button id="reload">重载</button></div>
+  <div class="row" id="overlays"></div>
+  <div class="row"><button id="compare">按住看原图</button><button id="pause">暂停</button><button id="tier">完整档</button><button id="hopbtn">hop</button></div>
+  <div class="row"><button id="copy">复制 JSON</button><button id="save">下载 JSON</button><button id="paste">粘贴 JSON</button><button id="undo">撤销</button></div>
+  <div id="fx"></div>
+</aside>
 <script type="module">
-  import { createPano } from '../src/pano.js';
-  import { createAmbience, KINDS } from '../src/audio.js';
+// Authoring tool for data/scenes/<id>.json. Everything below the buttons is generated from schema.js.
+import { createPano } from '../src/pano.js';
+import { EFFECTS, EYE, MARK, normalizeRecipe, compactRecipe } from '../src/pano/schema.js';
 
-  const $ = (id) => document.getElementById(id);
-  const root = new URL('../', location.href);
-  const fix = (p) => ({ ...p, pano: { ...p.pano, ...Object.fromEntries(['preview', 'src', 'hi'].filter((k) => p.pano[k]).map((k) => [k, new URL(p.pano[k], root).href])) } });
-  const list = (url) => fetch(new URL(url, root)).then((r) => (r.ok ? r.json() : []), () => []);
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const root = new URL('../', location.href);
+const places = (await fetch(new URL('data/places.json', root)).then((r) => r.json()))
+  .map((p) => ({ ...p, pano: { ...p.pano, ...Object.fromEntries(['preview', 'src', 'hi'].filter((k) => p.pano[k]).map((k) => [k, new URL(p.pano[k], root).href])) } }));
+const written = new Set(await fetch(new URL('data/scenes/index.json', root)).then((r) => r.json()).catch(() => []));
+const pano = createPano($('stage')), D = pano.debug;
+window.pano = pano; window.places = places;
+$('stage').append($('ink'), $('hud'), $('tip'));
 
-  const samples = await list('dev/sample/places.json');
-  // Listing the directory first avoids a console 404 while the catalog does not exist yet.
-  const dir = await fetch(new URL('data/', root)).then((r) => (r.ok ? r.text() : 'places.json'), () => '');
-  const catalog = dir.includes('places.json') ? await list('data/places.json') : [];
-  const places = [...samples, ...catalog].map(fix);
-  places.forEach((p, i) => $('place').add(new Option(`${p.name} · ${p.english}`, i)));
+let place, recipe, history = [], painting = null; // painting: { mark, list, spec, fresh }
+places.forEach((p) => $('place').append(el('option', { value: p.id, textContent: `${written.has(p.id) ? '● ' : ''}${p.name?.zh ?? p.name ?? p.id}  (${p.id})` })));
 
-  const pano = createPano($('stage'));
-  const ambience = createAmbience();
-  let progress = 0, muted = false;
-  pano.onLoadProgress((v) => { progress = v; });
+async function load(id, how = 'fade') {
+  place = places.find((p) => p.id === id); $('place').value = id; history = []; stopPainting();
+  window.history.replaceState(null, '', `?id=${id}`);
+  const raw = written.has(id) ? await fetch(new URL(`data/scenes/${id}.json`, root), { cache: 'no-store' }).then((r) => r.json()) : {};
+  recipe = normalizeRecipe(raw);
+  const target = { ...place, scene: raw };
+  build();
+  if (how === 'hop') await pano.hop(target); else await pano.open(target, { intro: 'fade', speed: 'short' });
+}
 
-  async function go(i, intro = 'planet', sound = true) {
-    $('place').value = i;
-    if (sound) setSound(places[i].ambience);
-    await pano.open(places[i], { intro });
-    pano.preload(places[(i + 1) % places.length]).catch(() => {});
-  }
-  function setSound(kind) {
-    ambience.unlock();
-    ambience.start(kind);
-    document.querySelectorAll('#sounds button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === kind));
-  }
+let timer = 0;
+function changed(record = true) {
+  if (record) { history.push(JSON.stringify(compactRecipe(recipe))); if (history.length > 60) history.shift(); }
+  clearTimeout(timer);
+  timer = setTimeout(() => D.setRecipe(compactRecipe(recipe)), 30);
+}
 
-  for (const kind of KINDS) {
-    const b = document.createElement('button');
-    b.textContent = kind;
-    b.style.marginRight = '10px';
-    b.onclick = () => setSound(kind);
-    $('sounds').append(b);
-  }
-  $('place').onchange = () => go(+$('place').value);
-  $('replay').onclick = () => go(+$('place').value);
-  $('fade').onclick = () => go(+$('place').value, 'fade');
-  $('close').onclick = () => { pano.close(); ambience.stop(); };
-  $('gyro').onclick = async () => {
-    const on = $('gyro').getAttribute('aria-pressed') === 'true';
-    if (on) pano.disableGyro();
-    $('gyro').setAttribute('aria-pressed', on ? false : await pano.enableGyro());
-  };
-  $('mute').onclick = () => { muted = !muted; ambience.setMuted(muted); $('mute').setAttribute('aria-pressed', muted); };
+// ── Controls ──
+function control(obj, key, spec) {
+  const out = el('output', { textContent: fmt(obj[key]) });
+  let input;
+  if (spec.type === 'number') input = el('input', { type: 'range', min: spec.min, max: spec.max, step: (spec.max - spec.min) / 400, value: obj[key] });
+  else if (spec.type === 'enum') { input = el('select'); spec.options.forEach((o) => input.append(el('option', { value: o, textContent: o }))); input.value = obj[key]; }
+  else input = el('input', { type: 'color', value: obj[key] || '#ffffff' });
+  input.addEventListener('input', () => { obj[key] = spec.type === 'number' ? +input.value : input.value; out.textContent = fmt(obj[key]); changed(false); draw(); });
+  input.addEventListener('change', () => changed());
+  const label = el('label', { textContent: key, title: `${spec.doc ?? ''}  [${spec.min ?? ''}..${spec.max ?? ''}] default ${spec.def}` });
+  label.ondblclick = () => { obj[key] = spec.def; input.value = spec.def; out.textContent = fmt(spec.def); changed(); };
+  return el('div', { className: 'p' }, label, input, out);
+}
+const fmt = (v) => (typeof v === 'number' ? (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(2)) : v || '');
 
-  let frames = [], prev = 0;
-  requestAnimationFrame(function tick(t) {
-    if (prev) frames.push(t - prev);
-    prev = t;
-    if (frames.length >= 60) {
-      const s = pano.debug.state(), sorted = [...frames].sort((a, b) => a - b);
-      $('stats').textContent = `${(1000 * frames.length / frames.reduce((a, b) => a + b)).toFixed(0)} fps  p95 ${sorted[56].toFixed(1)} ms\n`
-        + `yaw ${s.yaw.toFixed(1)}  pitch ${s.pitch.toFixed(1)}  fov ${s.fov.toFixed(0)}\n`
-        + `tier ${s.tier}  ${s.size.join('×')}  load ${(progress * 100).toFixed(0)}%\nsound ${JSON.stringify(ambience.state())}`;
-      frames = [];
-    }
-    requestAnimationFrame(tick);
+function markList(obj, key, spec) {
+  const box = el('div'), list = obj[key];
+  box.append(el('div', { className: 'row' }, el('b', { textContent: key }), el('span', { textContent: spec.doc, style: 'color:var(--dim);flex:1' }),
+    el('button', { textContent: '+ 画', onclick: () => {
+      const m = { path: [], width: MARK.width.def, strength: MARK.strength.def };
+      for (const [k, s] of Object.entries(spec.extra)) m[k] = s.def;
+      list.push(m); startPainting(m, list); build();
+    } })));
+  list.forEach((m, i) => {
+    const kids = [el('div', { className: 'row' }, el('span', { textContent: `#${i + 1} · ${m.path.length} 点`, style: 'flex:1' }),
+      el('button', { textContent: '看', onclick: () => m.path[0] && pano.setView({ yaw: m.path[0][0], pitch: m.path[0][1] }, { animate: true }) }),
+      el('button', { textContent: painting?.mark === m ? '完成' : '续画', className: painting?.mark === m ? 'on' : '', onclick: () => { painting?.mark === m ? stopPainting() : startPainting(m, list); build(); } }),
+      el('button', { textContent: '删', onclick: () => { list.splice(i, 1); if (painting?.mark === m) stopPainting(); changed(); build(); draw(); } }))];
+    for (const [k, s] of Object.entries({ ...MARK, ...spec.extra })) kids.push(control(m, k, s));
+    box.append(el('div', { className: `mark${painting?.mark === m ? ' sel' : ''}` }, ...kids));
   });
+  return box;
+}
 
-  Object.assign(window, { pano, ambience, places, go });
-  const params = new URLSearchParams(location.search);
-  if (!params.has('idle')) go(Math.max(0, places.findIndex((p) => p.id === params.get('place'))));
+const opened = new Set();
+function section(name, spec, value, remove, title = spec.label) {
+  const d = el('details', { open: opened.has(name) });
+  d.ontoggle = () => (d.open ? opened.add(name) : opened.delete(name));
+  const head = el('summary', {}, title, el('small', { textContent: name }));
+  if (!spec.always) {
+    const box = el('input', { type: 'checkbox', checked: value.on });
+    box.onclick = (e) => { e.stopPropagation(); value.on = box.checked; changed(); };
+    head.prepend(box); head.append(el('button', { textContent: '移除', style: 'margin-left:auto', onclick: (e) => { e.preventDefault(); remove(); changed(); build(); } }));
+  }
+  d.append(head, el('p', { textContent: spec.doc + (spec.mask ? ` Mask: ${spec.mask}.` : '') }));
+  for (const [k, s] of Object.entries(spec.params)) d.append(s.type === 'marks' ? markList(value, k, s) : control(value, k, s));
+  return d;
+}
+
+function build() {
+  const box = $('fx'); box.replaceChildren();
+  box.append(control(recipe, 'life', { type: 'number', def: 1, min: 0, max: 1, doc: 'master level of this place' }), control(recipe, 'eye', { type: 'number', ...EYE, doc: 'camera height in metres; scales the depth map' }));
+  const add = el('div', { className: 'row' });
+  for (const [name, spec] of Object.entries(EFFECTS)) {
+    if (spec.list) {
+      recipe[name].forEach((e, i) => box.append(section(`${name}[${i}]`, spec, e, () => recipe[name].splice(i, 1))));
+      if (recipe[name].length < spec.max) add.append(el('button', { textContent: `+ ${spec.label}`, onclick: () => { recipe[name].push(normalizeRecipe({ [name]: [{}] })[name][0]); opened.add(`${name}[${recipe[name].length - 1}]`); changed(); build(); } }));
+    } else if (recipe[name]) box.append(section(name, spec, recipe[name], () => { recipe[name] = null; }));
+    else add.append(el('button', { textContent: `+ ${spec.label}`, title: spec.doc, onclick: () => { recipe[name] = normalizeRecipe({ [name]: {} })[name]; opened.add(name); changed(); build(); } }));
+  }
+  const still = el('details', { open: opened.has('still') }, el('summary', {}, '静止区', el('small', { textContent: 'still' })), markList(recipe, 'still', { doc: 'Nothing mask-driven moves here: repair a wrong mask.', extra: {} }));
+  still.ontoggle = () => (still.open ? opened.add('still') : opened.delete('still'));
+  box.append(still, el('details', { open: true }, el('summary', {}, '添加效果'), add));
+}
+
+// ── Painting: click to add points along the way, right click or Enter to finish, Backspace to take one back ──
+function startPainting(mark, list) { painting = { mark, list }; $('ink').classList.add('on'); $('tip').hidden = false; $('tip').textContent = '点击加点（按水流/走向顺序）· 滚轮改宽度 · 按住空格拖动视角 · 退格撤一点 · 回车结束'; draw(); }
+function stopPainting() {
+  if (painting && !painting.mark.path.length) painting.list.splice(painting.list.indexOf(painting.mark), 1);
+  painting = null; $('ink').classList.remove('on'); $('tip').hidden = true; draw();
+}
+const at = (e) => { const r = $('ink').getBoundingClientRect(); return D.unproject(e.clientX - r.left, e.clientY - r.top); };
+$('ink').addEventListener('pointerdown', (e) => {
+  if (!painting) return;
+  if (e.button === 2) { stopPainting(); changed(); build(); return; }
+  const { yaw, pitch } = at(e); painting.mark.path.push([yaw, pitch].map((v) => Math.round(v * 10) / 10)); changed(); build(); draw();
+});
+$('ink').addEventListener('contextmenu', (e) => e.preventDefault());
+$('ink').addEventListener('wheel', (e) => { if (!painting) return; e.preventDefault(); const m = painting.mark; m.width = Math.min(60, Math.max(0.3, m.width * Math.exp(-e.deltaY * 0.002))); changed(false); draw(); }, { passive: false });
+addEventListener('keydown', (e) => {
+  if (!painting || /INPUT|SELECT/.test(e.target.tagName)) return;
+  if (e.key === 'Enter' || e.key === 'Escape') { stopPainting(); changed(); build(); }
+  if (e.key === 'Backspace') { painting.mark.path.pop(); changed(); build(); draw(); }
+  if (e.key === ' ') { e.preventDefault(); $('ink').classList.remove('on'); }
+});
+addEventListener('keyup', (e) => { if (painting && e.key === ' ') $('ink').classList.add('on'); });
+
+const COLORS = { flow: '#4db8ff', at: '#ffffff', still: '#ff5470', facades: '#ff7bf0', beacons: '#ffb03b' };
+function draw() {
+  const c = $('ink'), r = c.getBoundingClientRect(), k = devicePixelRatio, g = c.getContext('2d');
+  if (c.width !== Math.round(r.width * k)) { c.width = Math.round(r.width * k); c.height = Math.round(r.height * k); }
+  g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, r.width, r.height);
+  if (!recipe || (!painting && !showMarks)) return;
+  const lists = [[recipe.still, 'still']];
+  for (const [name, spec] of Object.entries(EFFECTS)) for (const e of spec.list ? recipe[name] : [recipe[name]]) if (e) for (const [key, s] of Object.entries(spec.params)) if (s.type === 'marks') lists.push([e[key], key]);
+  for (const [list, key] of lists) for (const m of list) {
+    const hot = painting?.mark === m; if (painting && !hot) g.globalAlpha = 0.35; else g.globalAlpha = 1;
+    const pts = m.path.map(([y, p]) => D.project(y, p));
+    pts.forEach((p, i) => {
+      if (!p) return;
+      const q = D.project(m.path[i][0], Math.min(89, m.path[i][1] + m.width / 2)), rad = q ? Math.hypot(q.x - p.x, q.y - p.y) : 4, n = pts[i + 1];
+      g.strokeStyle = g.fillStyle = COLORS[key] ?? '#fff'; g.lineWidth = hot ? 2 : 1;
+      g.beginPath(); g.arc(p.x, p.y, rad, 0, 7); g.stroke(); g.beginPath(); g.arc(p.x, p.y, 3, 0, 7); g.fill();
+      if (n) { g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(n.x, n.y); g.stroke(); const a = Math.atan2(n.y - p.y, n.x - p.x), mx = (p.x + n.x) / 2, my = (p.y + n.y) / 2; g.beginPath(); g.moveTo(mx + 8 * Math.cos(a), my + 8 * Math.sin(a)); g.lineTo(mx + 7 * Math.cos(a + 2.4), my + 7 * Math.sin(a + 2.4)); g.lineTo(mx + 7 * Math.cos(a - 2.4), my + 7 * Math.sin(a - 2.4)); g.fill(); }
+    });
+  }
+}
+
+// ── Toolbar ──
+let showMarks = false, over = 0;
+['画面', '水', '天', '植被', '深度', '灯', '泡沫/雪', '流向', '标记'].forEach((t, i) => $('overlays').append(el('button', { textContent: t, className: i ? '' : 'on', onclick: (e) => {
+  over = i; showMarks = i >= 7; D.setOverlay(i); [...$('overlays').children].forEach((b) => b.classList.toggle('on', b === e.target)); draw();
+} })));
+$('place').onchange = () => load($('place').value);
+$('reload').onclick = () => load(place.id);
+$('hopbtn').onclick = () => { const w = [...written].filter((x) => x !== place.id); load(w[Math.floor(Math.random() * w.length)], 'hop'); };
+$('compare').onpointerdown = () => { D.setLifeNow(0); addEventListener('pointerup', () => D.setLifeNow(1), { once: true }); };
+let paused = false; $('pause').onclick = () => { paused = !paused; pano.setActive(!paused); $('pause').classList.toggle('on', paused); };
+let tier = 2; $('tier').onclick = () => { tier = 3 - tier; D.setTier(tier); $('tier').textContent = tier === 2 ? '完整档' : '轻量档'; };
+const text = () => JSON.stringify(compactRecipe(recipe), null, 1).replace(/\[\s+(-?[\d.]+),\s+(-?[\d.]+)\s+\]/g, '[$1,$2]');
+$('copy').onclick = () => navigator.clipboard.writeText(text());
+$('save').onclick = () => { const a = el('a', { href: URL.createObjectURL(new Blob([`${text()}\n`], { type: 'application/json' })), download: `${place.id}.json` }); a.click(); };
+$('paste').onclick = async () => { const t = prompt('Recipe JSON'); if (t) { recipe = normalizeRecipe(JSON.parse(t)); changed(); build(); } };
+$('undo').onclick = () => { history.pop(); const t = history.at(-1); if (t) { recipe = normalizeRecipe(JSON.parse(t)); changed(false); build(); draw(); } };
+let mouse = null; $('stage').addEventListener('pointermove', (e) => { mouse = at(e); });
+pano.onView(draw);
+let frames = 0, mark = performance.now(), fps = 0; (function tick() { frames++; const n = performance.now(); if (n - mark > 500) { fps = frames * 1000 / (n - mark); frames = 0; mark = n; } requestAnimationFrame(tick); })();
+setInterval(() => { const v = D.state(); $('hud').textContent = `yaw ${v.yaw.toFixed(1)}  pitch ${v.pitch.toFixed(1)}  fov ${v.fov.toFixed(0)}   ${v.tier ?? ''} ${v.lifeReady ? `life ${v.life.toFixed(2)}` : 'still (no masks?)'}   ${fps.toFixed(0)} fps${mouse ? `\ncursor ${mouse.yaw.toFixed(1)}, ${mouse.pitch.toFixed(1)}` : ''}`; }, 120);
+window.editor = { get recipe() { return recipe; }, text, load };
+load(new URLSearchParams(location.search).get('id') ?? [...written][0] ?? places[0].id);
 </script>
 </body>
 </html>

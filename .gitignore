@@ -1,2 +1,9 @@
-dev/sample/
 .DS_Store
+server.pid
+*.pid
+__pycache__/
+.venv/
+.cache/
+node_modules/
+dev/sample/
+dev/bake/

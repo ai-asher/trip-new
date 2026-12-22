@@ -35,8 +35,8 @@ uniform float uAniso;
 uniform float uExposure;
 uniform float uGlowAmt;
 uniform float uSharp;
-uniform float uHaze, uHazeZoom;
-uniform float uSeed;
+uniform float uHaze, uHazeZoom, uHazeDark; // uHazeDark 1: no air, so the picture comes out of night ink #04070d, the shell's veil
+uniform float uSeed, uGrain, uShiftB; // uShiftB: B is another place during a hop, turned to meet A
 uniform vec2 uAspect;
 out vec4 outColor;
 
@@ -91,20 +91,20 @@ void main() {
   dy = vec2(clamp(dy.x, -lim, lim), clamp(dy.y, -pix, pix));
 
   vec3 col = uMix < 1. ? samplePano(uTexA, uv, dx, dy, pix, uHeightA) : vec3(0.);
-  if (uMix > 0.) col = mix(col, samplePano(uTexB, uv, dx, dy, pix, uHeightB), uMix);
+  if (uMix > 0.) col = mix(col, samplePano(uTexB, uv + vec2(uShiftB, 0.), dx, dy, pix, uHeightB), uMix);
 
   vec3 glow = textureLod(uGlow, uv, 0.).rgb;
   glow *= glow * vGlowGain * uGlowAmt;
   col = (col + glow * (1. - .6 * col)) * uExposure;
 
   float r = length(vN * vec2(.72, .8));
-  col *= 1. - .34 * smoothstep(.45, 1.5, r);
+  col *= 1. - .34 * uGrain * smoothstep(.45, 1.5, r);
   vec3 c = toSRGB(col);
 
   // Film grain: strongest in the mid-shadows; also dithers away sky banding.
   float g = hash(gl_FragCoord.xy + uSeed) + hash(gl_FragCoord.yx + uSeed * 1.7 + 41.) - 1.;
   float luma = dot(c, vec3(.299, .587, .114));
-  c += g * mix(.016, .007, smoothstep(.15, .9, luma));
+  c += g * uGrain * mix(.016, .007, smoothstep(.15, .9, luma));
 
   if (uHaze > 0.) {
     float d = length(vN * vec2(1., .9) + vec2(0., .1)) / 1.38;
@@ -116,7 +116,7 @@ void main() {
     float cloud = clamp(n * .75 + (1. - edge) * .25, 0., 1.);
     float a = smoothstep(0., 1., uHaze * 2. - cloud);
     white -= vec3(.10, .07, .04) * (1. - n) * (1. - a);
-    c = mix(c, white, a);
+    c = mix(c, mix(white, vec3(.0157, .0275, .051), uHazeDark), mix(a, smoothstep(0., 1., uHaze), uHazeDark));
   }
   outColor = vec4(c, 1.);
 }`;

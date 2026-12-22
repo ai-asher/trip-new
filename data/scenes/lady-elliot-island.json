@@ -1,0 +1,37 @@
+{
+ "notes": "Soul: two worlds and one line. Below, sunlight nets the sand; above, small clouds pass over the island. The body sways a little because you are floating. Still on purpose: the water line itself (it cannot be moved without tearing both worlds), the fish, the corals.",
+ "eye": 1.0,
+ "wind": {
+  "dir": 200,
+  "speed": 0.3
+ },
+ "sun": {
+  "yaw": 276,
+  "pitch": 45,
+  "strength": 1
+ },
+ "camera": {
+  "sway": 0.5,
+  "period": 8
+ },
+ "clouds": {
+  "speed": 0.3,
+  "evolve": 0.4
+ },
+ "caustics": {
+  "strength": 0.6,
+  "speed": 0.9,
+  "reach": 14,
+  "below": -4.5
+ },
+ "particles": [
+  {
+   "kind": "plankton",
+   "count": 320,
+   "opacity": 0.6,
+   "size": 1.2,
+   "range": 4,
+   "below": -7
+  }
+ ]
+}

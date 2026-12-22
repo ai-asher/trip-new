@@ -1,0 +1,9 @@
+{
+ "notes": "Soul: snow light and silence on a frozen lake. Completely still on purpose: under a clear sky nothing falls, and loose flakes looked like dead pixels. It needs no mattes.",
+ "masks": false,
+ "wind": {
+  "dir": 160,
+  "speed": 0.03,
+  "gust": 0.2
+ }
+}

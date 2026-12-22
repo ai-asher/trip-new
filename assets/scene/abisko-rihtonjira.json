@@ -1,0 +1,40 @@
+{
+ "id": "abisko-rihtonjira",
+ "size": [
+  2048,
+  1024
+ ],
+ "aux_b": "foam",
+ "coverage": {
+  "water": 0.144,
+  "sky": 0.3733,
+  "vegetation": 0.1105,
+  "emissive": 0.0,
+  "foam": 0.0628
+ },
+ "empty": [
+  "emissive"
+ ],
+ "depth": {
+  "encoding": "R/255 = sqrt(near/distance); 0 = sky/infinite",
+  "gamma": 0.5,
+  "nadirOverNear": 1.065,
+  "note": "relative scale; distance is radial from the camera"
+ },
+ "warnings": [],
+ "overrides": [
+  "fix.json"
+ ],
+ "source": {
+  "file": "assets/pano/abisko-rihtonjira.8k.webp",
+  "sha256": "a7f76618ea8fe9362a0f22b209a3bab814411cdab4feafc3720a3d7d588a0796"
+ },
+ "models": {
+  "m2f-ade": "facebook/mask2former-swin-large-ade-semantic@aa25c92404a4",
+  "m2f-coco": "facebook/mask2former-swin-large-coco-panoptic@85b535928a78",
+  "eomt-ade": "tue-mps/eomt-dinov3-ade-semantic-large-512@1d1f172700ab",
+  "depth": "haodongli/DA-2@0d55ccb5e46b"
+ },
+ "pipeline": "1.1",
+ "stamp": "2b74387ff647233b"
+}

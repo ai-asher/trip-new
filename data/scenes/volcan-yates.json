@@ -1,0 +1,38 @@
+{
+ "notes": "Soul: standing above a sea of cloud. It fills the valley and breathes against the ridges; the high cloud barely drifts. Still on purpose: snow, rock, the fjord far below.",
+ "wind": {
+  "dir": 100,
+  "speed": 0.35
+ },
+ "clouds": {
+  "speed": 0.9,
+  "evolve": 0.8,
+  "below": [
+   {
+    "path": [
+     [
+      62,
+      -14
+     ],
+     [
+      80,
+      -21
+     ],
+     [
+      105,
+      -25
+     ],
+     [
+      130,
+      -22
+     ],
+     [
+      145,
+      -12
+     ]
+    ],
+    "width": 24
+   }
+  ]
+ }
+}

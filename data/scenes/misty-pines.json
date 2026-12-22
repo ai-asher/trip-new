@@ -1,0 +1,56 @@
+{
+ "notes": "Soul: fog walking between the trunks. It passes behind the near trees and in front of the far ones. The ground plants barely stir. Still on purpose: every trunk and crown.",
+ "eye": 1.7,
+ "wind": {
+  "dir": 60,
+  "speed": 0.25,
+  "gust": 0.3
+ },
+ "mist": {
+  "strength": 0.8,
+  "scale": 1.6,
+  "speed": 0.7,
+  "near": 5,
+  "far": 45,
+  "color": "#ffffff",
+  "at": [
+   {
+    "path": [
+     [
+      0,
+      8
+     ],
+     [
+      60,
+      8
+     ],
+     [
+      120,
+      6
+     ],
+     [
+      180,
+      6
+     ],
+     [
+      240,
+      8
+     ],
+     [
+      300,
+      10
+     ],
+     [
+      359,
+      8
+     ]
+    ],
+    "width": 44
+   }
+  ]
+ },
+ "foliage": {
+  "sway": 0.12,
+  "flutter": 0.2
+ }
+}

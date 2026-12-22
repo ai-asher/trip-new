@@ -1,0 +1,37 @@
+{
+ "notes": "Soul: the last light lying on an enormous, almost silent lake. Only the water moves, in slow broad patches. Still on purpose: the sky (a clean gradient, there is nothing to move) and the headland. The still mark holds a sandbar too thin for the matte.",
+ "wind": {
+  "dir": 100,
+  "speed": 0.25
+ },
+ "sun": {
+  "yaw": 148,
+  "pitch": 1,
+  "strength": 0.3
+ },
+ "water": {
+  "height": 90,
+  "chop": 0.2,
+  "swell": 0.2,
+  "scale": 3,
+  "calm": 0.05,
+  "patches": 1,
+  "mirror": 0.25,
+  "reflect": 0.5
+ },
+ "still": [
+  {
+   "path": [
+    [
+     199,
+     -5
+    ],
+    [
+     222,
+     -5.4
+    ]
+   ],
+   "width": 1.8
+  }
+ ]
+}

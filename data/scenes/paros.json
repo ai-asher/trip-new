@@ -1,0 +1,26 @@
+{
+ "notes": "Soul: clear Aegean water over rock. Moving: swell, light on the bed, foam at the rocks. Still on purpose: rocks, islands, empty sky.",
+ "wind": {
+  "dir": 200,
+  "speed": 0.35
+ },
+ "sun": {
+  "yaw": 113,
+  "pitch": 55,
+  "strength": 1
+ },
+ "water": {
+  "height": 4,
+  "chop": 0.35,
+  "swell": 0.3,
+  "calm": 0.15,
+  "patches": 0.5,
+  "carry": 0.7,
+  "lap": 0.4,
+  "glitter": 0.6,
+  "mirror": 0.08
+ },
+ "foliage": {
+  "sway": 0.35
+ }
+}

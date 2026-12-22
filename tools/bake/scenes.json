@@ -1,0 +1,97 @@
+{
+ "abisko-rihtonjira": {
+  "b": "foam",
+  "rapids": true
+ },
+ "arashiyama": {},
+ "zumsteinspitze": {
+  "b": "snow",
+  "skyFloor": -3.5
+ },
+ "shanghai-bund": {
+  "lights": true,
+  "lightFloor": -4,
+  "notes": [
+   "River is only a sliver between the crowd; the wet boardwalk is not in the water matte"
+  ]
+ },
+ "goegap-night": {},
+ "paros": {
+  "b": "foam"
+ },
+ "cape-of-good-hope": {
+  "b": "foam"
+ },
+ "heron-island": {
+  "underwater": true,
+  "sky": false,
+  "veg": false,
+  "waterFloor": -4,
+  "notes": [
+   "Underwater: water = open water column plus the surface seen from below; sky and vegetation left empty on purpose",
+   "Fish are cut out of the water matte"
+  ]
+ },
+ "fiamma-bregaglia": {
+  "skyFloor": -4
+ },
+ "otemma-glacier": {
+  "skyFloor": -4,
+  "water": false,
+  "b": "snow"
+ },
+ "table-mountain": {
+  "skyFloor": -0.6
+ },
+ "hulun-lake": {},
+ "loch-lomond": {},
+ "lady-elliot-island": {
+  "underwater": true,
+  "veg": false,
+  "waterFloor": -30
+ },
+ "maunakea": {
+  "water": false,
+  "veg": false,
+  "skyFloor": -4
+ },
+ "venice-molo": {
+  "veg": false
+ },
+ "paris-bir-hakeim": {},
+ "poetto-cagliari": {
+  "b": "foam"
+ },
+ "medeu-almaty": {
+  "water": false,
+  "b": "snow"
+ },
+ "volcan-yates": {
+  "skyFloor": -45
+ },
+ "rhone-fog": {
+  "skyFloor": -30
+ },
+ "lofoten-hamnoy": {},
+ "santorini-imerovigli": {},
+ "misty-pines": {},
+ "drakensberg-forest": {},
+ "south-pole": {
+  "water": false,
+  "veg": false
+ },
+ "machapuchare": {
+  "water": false
+ },
+ "grenzgletscher": {
+  "water": false,
+  "b": "snow"
+ },
+ "skazka-canyon": {},
+ "jeti-oguz": {},
+ "barranca-huentitan": {},
+ "laon-cathedral": {
+  "water": false,
+  "veg": false
+ }
+}

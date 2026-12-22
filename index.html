@@ -3,79 +3,201 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Trip · 去世界的另一端</title>
+<meta name="description" content="从轨道落下去，站到世界的另一端，待一会儿。">
 <meta name="theme-color" content="#04070d">
-<meta name="description" content="从轨道俯冲，落在地球上最让人说不出话的地方。">
-<title>Trip · 落地</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%2304070d' stroke='%23ffcf8a' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='12' r='2.4' fill='%23ffcf8a'/%3E%3C/svg%3E">
-<link rel="modulepreload" href="vendor/three/three.module.min.js">
-<link rel="modulepreload" href="src/globe.js">
-<link rel="preload" as="fetch" crossorigin href="data/places.json">
-<link rel="stylesheet" href="src/shell.css">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Trip">
+<meta property="og:title" content="Trip · 去世界的另一端">
+<meta property="og:description" content="从轨道落下去，站到世界的另一端，待一会儿。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://trip-new.asherzhou.com/assets/icon/share.jpg">
+<link rel="icon" href="assets/icon/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon/180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- release:begin (written by tools/release.mjs; edit nothing between these markers) -->
+<meta name="release" content="9f443fdc85">
+<script type="importmap">{"imports":{"./src/audio.js":"./src/audio.js?v=5e0c101152","./src/audio/journey.js":"./src/audio/journey.js?v=f69ad76ebd","./src/audio/library.js":"./src/audio/library.js?v=e7ad50378c","./src/audio/scene.js":"./src/audio/scene.js?v=e415b1c330","./src/audio/space.js":"./src/audio/space.js?v=f53da8b7a6","./src/globe.js":"./src/globe.js?v=27fae95394","./src/globe/assets.js":"./src/globe/assets.js?v=b1f6356cb9","./src/globe/math.js":"./src/globe/math.js?v=9bc93a7c05","./src/globe/moon.js":"./src/globe/moon.js?v=342681b327","./src/globe/shaders.js":"./src/globe/shaders.js?v=fd4e58d57e","./src/pano.js":"./src/pano.js?v=0557fe9282","./src/pano/decode-worker.js":"./src/pano/decode-worker.js?v=21c333d805","./src/pano/life-bake.js":"./src/pano/life-bake.js?v=b546755e8c","./src/pano/life-shader.js":"./src/pano/life-shader.js?v=bdea90b6a7","./src/pano/life.js":"./src/pano/life.js?v=8bf2777603","./src/pano/loader.js":"./src/pano/loader.js?v=71079e63df","./src/pano/math.js":"./src/pano/math.js?v=e0a7108980","./src/pano/schema.js":"./src/pano/schema.js?v=f012086729","./src/pano/shaders.js":"./src/pano/shaders.js?v=b95552a022","./src/shell/destinations.js":"./src/shell/destinations.js?v=826eccffdc","./src/shell/drift.js":"./src/shell/drift.js?v=167e426593","./src/shell/flat.js":"./src/shell/flat.js?v=5d7946ba67","./src/shell/hud.js":"./src/shell/hud.js?v=9e6cb3496e","./src/shell/itinerary.js":"./src/shell/itinerary.js?v=47f280985d","./src/shell/journey.js":"./src/shell/journey.js?v=09f23c53df","./src/shell/overlay.js":"./src/shell/overlay.js?v=7387e38e74","./src/shell/postcard.js":"./src/shell/postcard.js?v=4ef4519b3b","./src/shell/pwa.js":"./src/shell/pwa.js?v=56c5985e5f","./src/shell/router.js":"./src/shell/router.js?v=5e7b7ee949","./src/shell/scenes.js":"./src/shell/scenes.js?v=5fab9e56a9","./src/shell/sound.js":"./src/shell/sound.js?v=89bc08f9bb","./src/shell/store.js":"./src/shell/store.js?v=1fccf33c29","./src/shell/type.js":"./src/shell/type.js?v=0058bf87d8","./src/shell/util.js":"./src/shell/util.js?v=3d376e8d4d","./src/shell/volume.js":"./src/shell/volume.js?v=b6cdc73274","./vendor/three/three.module.min.js":"./vendor/three/three.module.min.js?v=08fd7545d1","./data/places.json":"./data/places.json?v=d3386db144","./data/sound.json":"./data/sound.json?v=719cb83ebc"}}</script>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=012b23085f">
+<link rel="stylesheet" href="src/shell.css?v=429f5988cb">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/trip-latin.woff2?v=7e6d81f063">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/trip-display.woff2?v=1255d7b4cf">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/trip-text.woff2?v=10e9e2d62d">
+<link rel="modulepreload" href="src/globe.js?v=27fae95394">
+<link rel="modulepreload" href="src/globe/assets.js?v=b1f6356cb9">
+<link rel="modulepreload" href="src/globe/math.js?v=9bc93a7c05">
+<link rel="modulepreload" href="src/globe/moon.js?v=342681b327">
+<link rel="modulepreload" href="src/globe/shaders.js?v=fd4e58d57e">
+<link rel="modulepreload" href="src/shell/destinations.js?v=826eccffdc">
+<link rel="modulepreload" href="src/shell/drift.js?v=167e426593">
+<link rel="modulepreload" href="src/shell/flat.js?v=5d7946ba67">
+<link rel="modulepreload" href="src/shell/hud.js?v=9e6cb3496e">
+<link rel="modulepreload" href="src/shell/itinerary.js?v=47f280985d">
+<link rel="modulepreload" href="src/shell/journey.js?v=09f23c53df">
+<link rel="modulepreload" href="src/shell/overlay.js?v=7387e38e74">
+<link rel="modulepreload" href="src/shell/postcard.js?v=4ef4519b3b">
+<link rel="modulepreload" href="src/shell/pwa.js?v=56c5985e5f">
+<link rel="modulepreload" href="src/shell/router.js?v=5e7b7ee949">
+<link rel="modulepreload" href="src/shell/scenes.js?v=5fab9e56a9">
+<link rel="modulepreload" href="src/shell/sound.js?v=89bc08f9bb">
+<link rel="modulepreload" href="src/shell/store.js?v=1fccf33c29">
+<link rel="modulepreload" href="src/shell/type.js?v=0058bf87d8">
+<link rel="modulepreload" href="src/shell/util.js?v=3d376e8d4d">
+<link rel="modulepreload" href="src/shell/volume.js?v=b6cdc73274">
+<link rel="modulepreload" href="vendor/three/three.module.min.js?v=08fd7545d1">
+<!-- release:end -->
 </head>
-<body data-mode="boot">
+<body data-state="boot" data-chrome="off">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-orbit" viewBox="0 0 24 24"><path d="M3.5 19.5q8.500-5.400 17 0M12 13.500V4M7.800 8 12 3.800 16.200 8"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4.500v14M6.500 13.200 12 18.700l5.500-5.500"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.500 5 8 12l6.500 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.500 5 16 12l-6.500 7"/></symbol>
+  <symbol id="i-onward" viewBox="0 0 24 24"><path d="M3.500 17.500C5.500 6.500 15.500 5 19.600 14.600M20.800 8.800l-1.100 6-5.700-2.200"/></symbol>
+  <symbol id="i-keep" viewBox="0 0 24 24"><path d="M12 19.600C6.400 15.600 4 12.700 4 9.500 4 7 5.900 5.200 8.100 5.200c1.600 0 3 .9 3.900 2.400.9-1.500 2.300-2.400 3.900-2.400C18.100 5.200 20 7 20 9.500c0 3.200-2.400 6.100-8 10.100z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.500V3.800M8.200 7.300 12 3.500l3.800 3.800M8 11H5.500v9h13v-9H16"/></symbol>
+  <symbol id="i-gyro" viewBox="0 0 24 24"><rect x="8" y="4" width="8" height="16" rx="1.800"/><path d="M4.800 8.500c-1.200 2.300-1.200 4.700 0 7M19.200 8.500c1.200 2.300 1.200 4.700 0 7"/></symbol>
+  <symbol id="i-pure" viewBox="0 0 24 24"><path d="M4 8.500V5h4.500M20 8.500V5h-4.500M4 15.500V19h4.500M20 15.500V19h-4.500"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.500 5.500l13 13M18.500 5.500l-13 13"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14.500 12 9l6 5.500"/></symbol>
+</svg>
 
 <div id="globe" class="stage" aria-hidden="true"></div>
 <div id="pano" class="stage" aria-hidden="true"></div>
 <div id="veil" aria-hidden="true"></div>
+<div id="shade" aria-hidden="true"></div>
 
-<!-- Boot: shown until the globe has painted -->
-<section id="boot" aria-live="polite">
-  <p class="boot-mark">TRIP</p>
-  <p class="boot-line">正在进入轨道</p>
+<main id="hud">
+  <h1 id="mast">
+    <svg class="wordmark" viewBox="0 -690 1880 990" role="img" aria-label="Trip">
+      <path pathLength="1" d="M282 0V-658H347V0ZM27-607V-658H604V-607Z"/>
+      <path d="M751 0V-408L800-418 810-309V0ZM800-260 785-285Q818-347 860-382 901-418 955-418 975-418 994-412 1013-406 1026-395L1001-347Q990-356 973-361 956-366 938-366 897-366 864-338 831-311 800-260Z"/>
+      <path d="M1181 0V-408L1240-418V0Z"/>
+      <path d="M1649 5Q1598 5 1557-17 1517-40 1494-86L1510-114Q1532-75 1566-56 1600-37 1642-37 1689-37 1724-58 1759-80 1779-119 1799-158 1799-209 1799-256 1782-293 1765-330 1734-352 1702-373 1658-373 1619-373 1580-353 1540-333 1512-282L1487-301Q1521-360 1567-389 1613-418 1671-418 1730-418 1772-392 1815-365 1839-320 1863-274 1863-216 1863-153 1834-103 1806-52 1758-24 1710 5 1649 5ZM1459 289V-408L1507-418 1518-324V280Z"/>
+      <circle class="ember" cx="1210" cy="-598" r="54"/>
+    </svg>
+  </h1>
+
+  <div id="hover" aria-hidden="true" hidden></div>
+
+  <!-- Orbit -->
+  <section id="dock" class="orbit" aria-label="选一个地方">
+    <div id="dockPlate">
+      <h2 id="dockName" class="display"></h2>
+      <p id="dockWhere" class="where"></p>
+      <p id="dockTag" class="tag"></p>
+    </div>
+    <div class="dive">
+      <button id="prev" class="icon" aria-label="上一个地方"><svg><use href="#i-prev"/></svg></button>
+      <button id="enter" aria-describedby="dockName"><i class="sun"><svg><use href="#i-down"/></svg></i><span>落地</span></button>
+      <button id="next" class="icon" aria-label="下一个地方"><svg><use href="#i-next"/></svg></button>
+    </div>
+  </section>
+  <nav id="ways" class="orbit" aria-label="其他去法">
+    <button id="openIndex" class="word">目的地</button>
+    <button id="random" class="word">随机</button>
+    <button id="quiet" class="word">安静一会儿</button>
+    <button id="openDrift" class="word">漫游</button>
+  </nav>
+
+  <!-- Presence -->
+  <div id="title" aria-hidden="true">
+    <p id="titleName" class="display"></p>
+    <p id="titleSub" class="where"></p>
+  </div>
+  <button id="plate" class="ground" aria-haspopup="dialog">
+    <span id="plateName"></span>
+    <span class="plate-more"><span id="plateSub"></span><svg><use href="#i-up"/></svg></span>
+  </button>
+  <div id="tools" class="ground chrome" role="toolbar" aria-label="在这里">
+    <button id="orbit" class="icon" data-tip="回到轨道" aria-label="回到轨道"><svg><use href="#i-orbit"/></svg></button>
+    <button id="keep" class="icon" data-tip="收藏" aria-label="收藏" aria-pressed="false"><svg><use href="#i-keep"/></svg></button>
+    <button id="share" class="icon" data-tip="分享" aria-label="分享" aria-haspopup="dialog"><svg><use href="#i-share"/></svg></button>
+    <span id="soundSlot"></span>
+    <button id="gyro" class="icon" data-tip="转动手机环视" aria-label="转动手机环视" aria-pressed="false" hidden><svg><use href="#i-gyro"/></svg></button>
+    <button id="pure" class="icon" data-tip="只看风景" aria-label="只看风景"><svg><use href="#i-pure"/></svg></button>
+    <button id="onward" class="icon" data-tip="下一站" aria-label="下一站"><svg><use href="#i-onward"/></svg></button>
+  </div>
+  <div id="soundBox">
+    <button id="sound" class="icon" aria-label="声音" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M4 10v4h2.800l4.700 3.700V6.300L6.800 10z"/><path class="wave" d="M15 9.300c1.300 1.600 1.300 3.800 0 5.400"/><path class="wave" d="M17.800 6.800c2.600 3 2.600 7.400 0 10.400"/><path class="mute" d="M15.500 9.800l4.600 4.500M20.100 9.800l-4.600 4.500"/></svg>
+    </button>
+    <div id="volume" role="slider" tabindex="0" aria-label="音量" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  </div>
+  <div id="ask" role="group" aria-label="转动手机环视" hidden>
+    <p>举起手机转一转，屏幕就是窗。</p>
+    <button id="askYes" class="word strong">打开</button>
+    <button id="askNo" class="word">先不用</button>
+  </div>
+</main>
+
+<p id="whisper" role="status" aria-live="polite"></p>
+<div id="hairline" aria-hidden="true"><i></i></div>
+
+<!-- Pulled up by the visitor -->
+<section id="info" class="sheet" role="dialog" aria-modal="true" aria-labelledby="infoName" hidden>
+  <div class="sheet-body">
+    <h2 id="infoName" class="display"></h2>
+    <p id="infoEn" class="where" lang="en"></p>
+    <p id="infoStory" class="story"></p>
+    <dl class="facts">
+      <div id="infoClock"><dt id="infoClockLabel">当地此刻</dt><dd id="infoTime"></dd></div>
+      <div><dt id="infoSeasonLabel">最好的季节</dt><dd id="infoSeason"></dd></div>
+    </dl>
+    <p class="fine"><span id="infoCredit"></span><span id="infoNote">照片为实拍；画面中的流动与光影为模拟。</span></p>
+    <button id="driftHere" class="word">从这里开始漫游</button>
+  </div>
 </section>
 
-<!-- Orbit HUD -->
-<header id="mast" class="orbit-only">
-  <h1 class="mark">TRIP</h1>
-  <p class="mark-sub">落在地球上最让人说不出话的地方</p>
-</header>
-
-<div id="hover" class="orbit-only" hidden></div>
-
-<section id="dock" class="orbit-only" aria-label="当前地点">
-  <button id="prev" class="ghost" aria-label="上一个地点"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-  <div class="dock-body">
-    <p id="dockMeta" class="meta"></p>
-    <h2 id="dockName" class="name"></h2>
-    <p id="dockTag" class="tag"></p>
-    <div class="dock-actions">
-      <button id="enter" class="primary"><span>落地</span><svg viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></svg></button>
-      <button id="random" class="text">随机一站</button>
+<section id="card" class="sheet" role="dialog" aria-modal="true" aria-label="分享这一眼" hidden>
+  <div class="sheet-body card-body">
+    <figure id="cardFrame"><img id="cardImage" alt="明信片预览"></figure>
+    <div class="card-side">
+      <p class="lede">把这一眼寄出去</p>
+      <p class="hush" id="cardHint">链接会看向同一个方向。</p>
+      <div class="rows">
+        <button id="cardSend" class="word strong">发送明信片</button>
+        <button id="cardSave" class="word">保存图片</button>
+        <button id="cardCopy" class="word">复制链接</button>
+      </div>
     </div>
   </div>
-  <button id="next" class="ghost" aria-label="下一个地点"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 </section>
 
-<!-- Ground HUD -->
-<nav id="groundTop" class="ground-only">
-  <button id="back" class="pill"><svg viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg><span>回到轨道</span></button>
-  <div class="tools">
-    <button id="gyro" class="pill icon" aria-pressed="false" aria-label="用手机转动查看" hidden><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 9c-1 2-1 4 0 6M21 9c1 2 1 4 0 6"/></svg></button>
-    <button id="sound" class="pill icon" aria-pressed="true" aria-label="环境音"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path class="waves" d="M16 9c1.5 1.7 1.5 4.3 0 6M18.5 6.5c3 3.2 3 7.8 0 11"/></svg></button>
+<section id="drift" class="sheet" role="dialog" aria-modal="true" aria-labelledby="driftTitle" hidden>
+  <div class="sheet-body">
+    <h2 id="driftTitle" class="display">漫游</h2>
+    <p class="story">放着就好。画面自己慢慢转，过一阵换一个地方。轻点一下，随时停下。</p>
+    <div class="minutes" role="group" aria-label="每一站停留多久">
+      <button data-min="2"><b>2</b><span>分钟一站</span></button>
+      <button data-min="5"><b>5</b><span>分钟一站</span></button>
+      <button data-min="10"><b>10</b><span>分钟一站</span></button>
+    </div>
   </div>
-</nav>
+</section>
 
-<article id="story" class="ground-only">
-  <p id="stMeta" class="meta"></p>
-  <h2 id="stName" class="name"></h2>
-  <p id="stEn" class="en"></p>
-  <p id="stText" class="text-body"></p>
-  <p id="stSeason" class="season"></p>
-</article>
+<section id="index" role="dialog" aria-modal="true" aria-labelledby="indexTitle" hidden>
+  <header>
+    <h2 id="indexTitle" class="display">目的地</h2>
+    <button id="indexClose" class="icon" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+    <div id="chips" role="group" aria-label="筛选"></div>
+  </header>
+  <ul id="tiles"></ul>
+  <p id="indexEmpty" class="hush" hidden></p>
+  <footer id="sources" class="fine" aria-label="影像来源">
+    <p>每张照片的作者与许可写在各自的介绍里。地球影像有裁切与调色，来自 NASA，以及
+      <a lang="en" href="https://cloudless.eox.at" target="_blank" rel="noopener">EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)</a>，
+      <a lang="en" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。</p>
+    <p><a href="credits.html">全部来源与许可</a></p>
+  </footer>
+</section>
 
-<aside id="groundSide" class="ground-only">
-  <p id="hint" class="hint"></p>
-  <button id="onward" class="onward">
-    <span class="onward-label">下一站</span>
-    <span id="onwardName" class="onward-name"></span>
-    <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-  </button>
-  <a id="credit" class="credit" target="_blank" rel="noopener"></a>
-</aside>
-
-<div id="progress" aria-hidden="true"><i></i></div>
-
-<noscript><p class="nojs">这个网站需要开启 JavaScript 和 WebGL。</p></noscript>
-<script type="module" src="src/main.js"></script>
+<noscript><p class="nojs">这里需要 JavaScript 才能带你过去。</p></noscript>
+<script type="module" src="src/main.js?v=aecbe87624"></script>
 </body>
 </html>

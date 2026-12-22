@@ -1,8 +1,8 @@
 // Texture and star-catalogue loading for the globe. No dependencies beyond three.
 import * as THREE from '../../vendor/three/three.module.min.js';
 
-async function decode(url) {
-  const res = await fetch(url);
+async function decode(url, signal) {
+  const res = await fetch(url, { signal });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   const blob = await res.blob();
   if (typeof createImageBitmap === 'function') {
@@ -17,11 +17,11 @@ async function decode(url) {
 }
 
 /** Row 0 of the image is the north pole: textures are uploaded unflipped. */
-export async function loadTexture(url, { srgb = false, grey = false, anisotropy = 1 } = {}) {
-  const image = await decode(url);
+export async function loadTexture(url, { srgb = false, grey = false, anisotropy = 1, clamp = false, signal } = {}) {
+  const image = await decode(url, signal);
   const t = new THREE.Texture(image);
   t.flipY = false;
-  t.wrapS = THREE.RepeatWrapping;
+  t.wrapS = clamp ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
   t.wrapT = THREE.ClampToEdgeWrapping;
   t.minFilter = THREE.LinearMipmapLinearFilter;
   t.magFilter = THREE.LinearFilter;
@@ -70,6 +70,11 @@ export function noiseTexture() {
   t.magFilter = THREE.LinearFilter;
   t.generateMipmaps = true;
   t.needsUpdate = true;
+  t.userData.sample = (u, v) => {              // bilinear, repeating: same answer the shader gets at lod 0
+    const x = (u - Math.floor(u)) * N - 0.5, y = (v - Math.floor(v)) * N - 0.5;
+    const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, at = (p, q) => data[((q + N) % N) * N + ((p + N) % N)];
+    return ((at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) + (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b) / 255;
+  };
   return t;
 }
 
@@ -100,7 +105,7 @@ const nextFrame = () => new Promise((r) => { requestAnimationFrame(r); setTimeou
  * Upload a large texture in horizontal strips, one per frame, so a 4k/8k map never stalls
  * the render loop. Three has no API for this, so the GL texture is built here and adopted.
  */
-export async function uploadInStrips(renderer, texture, { anisotropy = 1, rows = 256 } = {}) {
+export async function uploadInStrips(renderer, texture, { anisotropy = 1, rows = 256, gate, alive = () => true } = {}) {
   const gl = renderer.getContext(), image = texture.image, w = image.width, h = image.height;
   const grey = texture.format === THREE.RedFormat, srgb = texture.colorSpace === THREE.SRGBColorSpace;
   const internal = grey ? gl.R8 : srgb ? gl.SRGB8_ALPHA8 : gl.RGBA8, format = grey ? gl.RED : gl.RGBA;
@@ -114,21 +119,27 @@ export async function uploadInStrips(renderer, texture, { anisotropy = 1, rows =
   };
   bind();
   gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(w, h))) + 1, internal, w, h);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, texture.wrapS === THREE.RepeatWrapping ? gl.REPEAT : gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   const ext = gl.getExtension('EXT_texture_filter_anisotropic');
   if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, anisotropy);
+  const giveUp = () => { gl.deleteTexture(handle); throw new Error('superseded'); };
   for (let y = 0; y < h; y += rows) {
+    await gate?.();                          // streaming may be paused between any two strips
+    if (!alive()) giveUp();
     const n = Math.min(rows, h - y);
     const strip = await createImageBitmap(image, 0, y, w, n, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
     await nextFrame();
+    if (!alive()) { strip.close(); giveUp(); }
     bind();
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, w, n, format, gl.UNSIGNED_BYTE, strip);
     strip.close();
   }
+  await gate?.();
   await nextFrame();
+  if (!alive()) giveUp();
   bind();
   gl.generateMipmap(gl.TEXTURE_2D);
   await nextFrame();

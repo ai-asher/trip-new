@@ -1,0 +1,8 @@
+{
+ "notes": "Soul: a morning sun laying a road of light on the gulf. Moving: glitter and slow breezes on the sea, streaky cloud far above. Still on purpose: the beach town, the salt pans' banks.",
+ "eye": 60,
+ "wind": { "dir": 200, "speed": 0.3 },
+ "sun": { "yaw": 68, "pitch": 14, "strength": 0.7 },
+ "clouds": { "speed": 0.25, "evolve": 0.35 },
+ "water": { "height": 60, "chop": 0.35, "swell": 0.3, "scale": 3, "mirror": 0.25, "calm": 0.1, "patches": 0.7, "glitter": 0.5 }
+}

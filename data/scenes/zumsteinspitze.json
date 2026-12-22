@@ -1,0 +1,131 @@
+{
+ "notes": "Soul: 4,563 m, thin air, snow lifting off the ridge and glinting in low sun, haze in the valleys. Still on purpose: snowfields, rock, far peaks. No loose flakes: in a still frame they looked like dead pixels; the snow blown along the ridges carries the wind.",
+ "wind": {
+  "dir": 150,
+  "speed": 0.55,
+  "gust": 0.7
+ },
+ "sun": {
+  "yaw": 322,
+  "pitch": 19,
+  "strength": 0.8
+ },
+ "drift": {
+  "strength": 0.8,
+  "distance": 14,
+  "scale": 1.0,
+  "stretch": 6,
+  "ground": 0.7,
+  "at": [
+   {
+    "path": [
+     [
+      246,
+      -3
+     ],
+     [
+      236,
+      -3
+     ],
+     [
+      222,
+      -8
+     ],
+     [
+      208,
+      -13
+     ]
+    ],
+    "width": 9
+   },
+   {
+    "path": [
+     [
+      128,
+      0
+     ],
+     [
+      118,
+      2
+     ],
+     [
+      104,
+      3
+     ]
+    ],
+    "width": 7,
+    "strength": 0.8
+   },
+   {
+    "path": [
+     [
+      322,
+      -10
+     ],
+     [
+      340,
+      -8
+     ],
+     [
+      358,
+      -4
+     ]
+    ],
+    "width": 7,
+    "strength": 0.7
+   }
+  ]
+ },
+ "shade": {
+  "strength": 0.22,
+  "scale": 3,
+  "speed": 0.6,
+  "warmth": 0.5
+ },
+ "shafts": {
+  "strength": 0.15,
+  "reach": 40,
+  "color": "#ffd9a0"
+ },
+ "mist": {
+  "strength": 0.55,
+  "near": 60,
+  "far": 320,
+  "scale": 0.35,
+  "speed": 1.2,
+  "color": "#ffe6c8",
+  "at": [
+   {
+    "path": [
+     [
+      258,
+      4
+     ],
+     [
+      272,
+      6
+     ],
+     [
+      290,
+      4
+     ]
+    ],
+    "width": 11
+   },
+   {
+    "path": [
+     [
+      178,
+      8
+     ],
+     [
+      196,
+      7
+     ]
+    ],
+    "width": 8,
+    "strength": 0.8
+   }
+  ]
+ }
+}

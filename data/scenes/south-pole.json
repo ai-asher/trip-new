@@ -1,0 +1,58 @@
+{
+ "notes": "Soul: the aurora over a silent station. The curtains swing slowly, fine rays run along them, the stars stay where they are and barely twinkle in the still cold air. Colours are the photo's own. Still on purpose: telescope, station, lights, snow.",
+ "wind": {
+  "dir": 90,
+  "speed": 0.1
+ },
+ "stars": {
+  "twinkle": 0.3,
+  "turn": 0,
+  "polePitch": 90,
+  "meteors": 0
+ },
+ "aurora": {
+  "strength": 0.55,
+  "fold": 1.6,
+  "speed": 1,
+  "at": [
+   {
+    "path": [
+     [
+      0,
+      20
+     ],
+     [
+      30,
+      16
+     ],
+     [
+      62,
+      14
+     ]
+    ],
+    "width": 46
+   },
+   {
+    "path": [
+     [
+      282,
+      18
+     ],
+     [
+      310,
+      28
+     ],
+     [
+      340,
+      30
+     ],
+     [
+      359,
+      24
+     ]
+    ],
+    "width": 52
+   }
+  ]
+ }
+}

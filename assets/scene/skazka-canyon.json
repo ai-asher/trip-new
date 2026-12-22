@@ -1,0 +1,40 @@
+{
+ "id": "skazka-canyon",
+ "size": [
+  2048,
+  1024
+ ],
+ "aux_b": "none",
+ "coverage": {
+  "water": 0.0362,
+  "sky": 0.4897,
+  "vegetation": 0.0,
+  "emissive": 0.0,
+  "b": 0.0
+ },
+ "empty": [
+  "vegetation",
+  "emissive",
+  "b"
+ ],
+ "depth": {
+  "encoding": "R/255 = sqrt(near/distance); 0 = sky/infinite",
+  "gamma": 0.5,
+  "nadirOverNear": 1.04,
+  "note": "relative scale; distance is radial from the camera"
+ },
+ "warnings": [],
+ "overrides": [],
+ "source": {
+  "file": "assets/pano/skazka-canyon.8k.webp",
+  "sha256": "f603033ff84fb2ddffe234daef4050b6aecb51cfd1b7ef80f6c29c1c18db8937"
+ },
+ "models": {
+  "m2f-ade": "facebook/mask2former-swin-large-ade-semantic@aa25c92404a4",
+  "m2f-coco": "facebook/mask2former-swin-large-coco-panoptic@85b535928a78",
+  "eomt-ade": "tue-mps/eomt-dinov3-ade-semantic-large-512@1d1f172700ab",
+  "depth": "haodongli/DA-2@0d55ccb5e46b"
+ },
+ "pipeline": "1.1",
+ "stamp": "b29596e91015ff5c"
+}

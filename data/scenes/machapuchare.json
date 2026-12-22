@@ -1,0 +1,59 @@
+{
+ "notes": "Soul: high clear air under thin cirrus. Only the cirrus drifts, and a little dust passes. Still on purpose: peaks, hut, people, the dry slope.",
+ "wind": {
+  "dir": 130,
+  "speed": 0.3
+ },
+ "sun": {
+  "yaw": 229,
+  "pitch": 44,
+  "strength": 0.3
+ },
+ "clouds": {
+  "speed": 0.3,
+  "evolve": 0.4
+ },
+ "still": [
+  {
+   "path": [
+    [
+     0,
+     9
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     42,
+     20
+    ],
+    [
+     60,
+     14
+    ],
+    [
+     90,
+     13
+    ],
+    [
+     110,
+     16
+    ],
+    [
+     125,
+     25
+    ],
+    [
+     140,
+     18
+    ],
+    [
+     160,
+     8
+    ]
+   ],
+   "width": 16
+  }
+ ]
+}

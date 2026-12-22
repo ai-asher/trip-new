@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070d">
+<title>来源与许可 · Trip</title>
+<link rel="icon" href="assets/icon/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{fonts}}">
+<style>
+:root { color-scheme: dark; --star: #f4f1ea; --dim: #f4f1eab8; --faint: #f4f1ea8f; --warm: #ffcf8a; --edge: clamp(20px, 6vw, 72px); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #04070d; color: var(--dim); font: 400 16px/1.7 "Trip Latin", "Trip Song", "Songti SC", "Noto Serif CJK SC", serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; padding: calc(env(safe-area-inset-top, 0px) + 20px) var(--edge) calc(env(safe-area-inset-bottom, 0px) + 80px); }
+main, nav { max-width: 760px; margin: 0 auto; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; letter-spacing: .06em; color: var(--dim); text-decoration: none; }
+nav a:hover { color: var(--star); }
+h1 { margin: 28px 0 10px; font-weight: 300; font-size: clamp(34px, 7vw, 52px); line-height: 1.2; letter-spacing: .04em; color: var(--star); }
+h2 { margin: 72px 0 12px; font-weight: 300; font-size: 28px; color: var(--star); }
+h3 { margin: 36px 0 8px; font-weight: 500; font-size: 18px; color: var(--star); }
+main p:not(li p) { margin-top: 12px; max-width: 42em; text-wrap: pretty; }
+ul { list-style: none; margin-top: 24px; }
+li { padding: 13px 0; overflow-wrap: anywhere; }
+.plain li { padding: 3px 0; }
+li p { font-size: 15px; line-height: 1.6; }
+.what { color: var(--star); font-size: 16px; }
+p[data-k]:not([data-k=""])::before { content: attr(data-k) "\2002"; color: var(--faint); }
+code { font: inherit; color: var(--star); }
+a { color: inherit; text-decoration-color: #f4f1ea55; text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--warm); }
+:focus-visible { outline: 1.5px solid var(--warm); outline-offset: 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<nav><a id="back" href="./">回到 Trip</a></nav>
+<main>
+<h1>来源与许可</h1>
+<p>这里的每一张照片、每一段声音都来自真实的地方，也来自愿意分享它们的人。谢谢。</p>
+<div lang="en">
+{{body}}
+</div>
+</main>
+<script>
+document.getElementById('back').addEventListener('click', function (e) {
+  if (document.referrer.indexOf(location.origin) === 0 && history.length > 1) { e.preventDefault(); history.back(); }
+});
+</script>
+</body>
+</html>

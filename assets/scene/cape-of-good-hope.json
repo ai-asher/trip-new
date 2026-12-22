@@ -1,0 +1,38 @@
+{
+ "id": "cape-of-good-hope",
+ "size": [
+  2048,
+  1024
+ ],
+ "aux_b": "foam",
+ "coverage": {
+  "water": 0.0801,
+  "sky": 0.4941,
+  "vegetation": 0.02,
+  "emissive": 0.0,
+  "foam": 0.0053
+ },
+ "empty": [
+  "emissive"
+ ],
+ "depth": {
+  "encoding": "R/255 = sqrt(near/distance); 0 = sky/infinite",
+  "gamma": 0.5,
+  "nadirOverNear": 1.171,
+  "note": "relative scale; distance is radial from the camera"
+ },
+ "warnings": [],
+ "overrides": [],
+ "source": {
+  "file": "assets/pano/cape-of-good-hope.8k.webp",
+  "sha256": "24f91c5144a0cce98c232541de69d6c7625b693f7dd6eb92b8bb579ab9840fba"
+ },
+ "models": {
+  "m2f-ade": "facebook/mask2former-swin-large-ade-semantic@aa25c92404a4",
+  "m2f-coco": "facebook/mask2former-swin-large-coco-panoptic@85b535928a78",
+  "eomt-ade": "tue-mps/eomt-dinov3-ade-semantic-large-512@1d1f172700ab",
+  "depth": "haodongli/DA-2@0d55ccb5e46b"
+ },
+ "pipeline": "1.1",
+ "stamp": "3dfe85f98ae3b9ad"
+}

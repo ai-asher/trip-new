@@ -1,0 +1,5 @@
+{
+ "notes": "The Moon: no air, so nothing moves, no star twinkles and the idle camera stays put. Kept out of index.json on purpose; the engine handles it through the place's body.",
+ "life": 0,
+ "masks": false
+}

@@ -1,0 +1,17 @@
+{
+ "notes": "Soul: silence with light in it. Dust hangs in the air of the nave, nothing else. Still on purpose: everything built.",
+ "masks": false,
+ "wind": {
+  "dir": 180,
+  "speed": 0.05
+ },
+ "particles": [
+  {
+   "kind": "dust",
+   "count": 460,
+   "opacity": 0.95,
+   "range": 2.2,
+   "size": 4
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "notes": "Soul: a storm front coming over the canyon. The clouds billow and advance, their shadows run over the forest. Still on purpose: canyon, river bed, city.",
+ "eye": 80,
+ "wind": {
+  "dir": 110,
+  "speed": 0.45
+ },
+ "sun": {
+  "yaw": 268,
+  "pitch": 52,
+  "strength": 0.4
+ },
+ "clouds": {
+  "speed": 0.65,
+  "evolve": 0.8
+ },
+ "shade": {
+  "strength": 0.28,
+  "scale": 5,
+  "speed": 0.9,
+  "warmth": 0.4
+ }
+}

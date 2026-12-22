@@ -1,0 +1,6 @@
+{
+ "notes": "Soul: the quiet before the city wakes. Only the lagoon moves: a sliver of light behind the gondolas. Still on purpose: everything else, including the moored gondolas and the clear sky.",
+ "wind": { "dir": 300, "speed": 0.2 },
+ "sun": { "yaw": 215, "pitch": 4, "strength": 0.5 },
+ "water": { "height": 2.2, "chop": 0.17, "swell": 0.08, "calm": 0.35, "patches": 0.5, "glitter": 0.3 }
+}

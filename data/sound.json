@@ -1,0 +1,2032 @@
+{
+ "units": {
+  "yaw": "degrees from the left edge of the panorama, as place.pano.yaw",
+  "gain": "dB",
+  "distance": "metres",
+  "every": "seconds between events",
+  "level": "dB, whole place",
+  "target": "LUFS"
+ },
+ "library": {
+  "wind-ridge": {
+   "src": "assets/audio/wind-ridge.m4a",
+   "kind": "bed",
+   "loop": 48.0,
+   "start": 0.25,
+   "bytes": 669120,
+   "head": {
+    "src": "assets/audio/wind-ridge.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 74957,
+    "v": "93b061ddbf"
+   },
+   "lufs": -24.0,
+   "v": "bb5150b7ea",
+   "from": [
+    "65130_75224"
+   ]
+  },
+  "wind-pines": {
+   "src": "assets/audio/wind-pines.m4a",
+   "kind": "bed",
+   "loop": 60.0,
+   "start": 0.25,
+   "bytes": 769376,
+   "head": {
+    "src": "assets/audio/wind-pines.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 64971,
+    "v": "ac3dc8f88b"
+   },
+   "lufs": -24.0,
+   "v": "6bc760b55b",
+   "from": [
+    "58043_66544"
+   ]
+  },
+  "wind-grass": {
+   "src": "assets/audio/wind-grass.m4a",
+   "kind": "bed",
+   "loop": 59.0,
+   "start": 0.25,
+   "bytes": 773325,
+   "head": {
+    "src": "assets/audio/wind-grass.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 66749,
+    "v": "fe447bb18b"
+   },
+   "lufs": -24.0,
+   "v": "ecf99231e7",
+   "from": [
+    "36256_41588"
+   ]
+  },
+  "wind-desert": {
+   "src": "assets/audio/wind-desert.m4a",
+   "kind": "bed",
+   "loop": 61.0,
+   "start": 0.25,
+   "bytes": 846112,
+   "head": {
+    "src": "assets/audio/wind-desert.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 71440,
+    "v": "45c860169b"
+   },
+   "lufs": -24.0,
+   "v": "a4e751682f",
+   "from": [
+    "44293_50371"
+   ]
+  },
+  "bund": {
+   "src": "assets/audio/bund.m4a",
+   "kind": "bed",
+   "loop": 56.0,
+   "start": 0.25,
+   "bytes": 783199,
+   "head": {
+    "src": "assets/audio/bund.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 74504,
+    "v": "2f1deac47c"
+   },
+   "lufs": -23.9,
+   "v": "378686b5ac",
+   "from": [
+    "20599_23926"
+   ]
+  },
+  "seine": {
+   "src": "assets/audio/seine.m4a",
+   "kind": "bed",
+   "loop": 62.0,
+   "start": 0.25,
+   "bytes": 858479,
+   "head": {
+    "src": "assets/audio/seine.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 66738,
+    "v": "d963a9146b"
+   },
+   "lufs": -24.0,
+   "v": "cbe29a41ea",
+   "from": [
+    "52829_60350"
+   ]
+  },
+  "lagoon": {
+   "src": "assets/audio/lagoon.m4a",
+   "kind": "bed",
+   "loop": 66.0,
+   "start": 0.25,
+   "bytes": 916277,
+   "head": {
+    "src": "assets/audio/lagoon.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 73698,
+    "v": "57fb65ca5a"
+   },
+   "lufs": -24.0,
+   "v": "d5920ec523",
+   "from": [
+    "34352_39491"
+   ]
+  },
+  "cove": {
+   "src": "assets/audio/cove.m4a",
+   "kind": "bed",
+   "loop": 63.0,
+   "start": 0.25,
+   "bytes": 874006,
+   "head": {
+    "src": "assets/audio/cove.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 74286,
+    "v": "08a047e819"
+   },
+   "lufs": -24.0,
+   "v": "bd09b0ca9c",
+   "from": [
+    "41074_46871"
+   ]
+  },
+  "ocean-far": {
+   "src": "assets/audio/ocean-far.m4a",
+   "kind": "bed",
+   "loop": 60.0,
+   "start": 0.25,
+   "bytes": 768471,
+   "head": {
+    "src": "assets/audio/ocean-far.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 63706,
+    "v": "4378763563"
+   },
+   "lufs": -24.0,
+   "v": "cfead6a1a8",
+   "from": [
+    "58047_66548"
+   ]
+  },
+  "reef": {
+   "src": "assets/audio/reef.m4a",
+   "kind": "bed",
+   "loop": 60.0,
+   "start": 0.25,
+   "bytes": 916281,
+   "head": {
+    "src": "assets/audio/reef.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 73007,
+    "v": "1f3e90b188"
+   },
+   "lufs": -27.3,
+   "v": "05c5a0bb14",
+   "from": [
+    "38523_44034",
+    "64069_73885"
+   ]
+  },
+  "cathedral": {
+   "src": "assets/audio/cathedral.m4a",
+   "kind": "bed",
+   "loop": 62.0,
+   "start": 0.25,
+   "bytes": 796314,
+   "head": {
+    "src": "assets/audio/cathedral.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 64318,
+    "v": "a2b7333d25"
+   },
+   "lufs": -24.0,
+   "v": "c72f1137cf",
+   "from": [
+    "30282_34852"
+   ]
+  },
+  "surf-rocks": {
+   "src": "assets/audio/surf-rocks.m4a",
+   "kind": "point",
+   "loop": 67.0,
+   "start": 0.25,
+   "bytes": 504343,
+   "lufs": -24.0,
+   "v": "81767d1d16",
+   "from": [
+    "58002_66467"
+   ]
+  },
+  "surf-beach": {
+   "src": "assets/audio/surf-beach.m4a",
+   "kind": "point",
+   "loop": 59.0,
+   "start": 0.25,
+   "bytes": 444917,
+   "lufs": -24.0,
+   "v": "a0cff44f71",
+   "from": [
+    "63151_72659"
+   ]
+  },
+  "pebbles": {
+   "src": "assets/audio/pebbles.m4a",
+   "kind": "point",
+   "loop": 52.0,
+   "start": 0.25,
+   "bytes": 391665,
+   "lufs": -24.0,
+   "v": "785738ad79",
+   "from": [
+    "37804_43263"
+   ]
+  },
+  "lake-lap": {
+   "src": "assets/audio/lake-lap.m4a",
+   "kind": "point",
+   "loop": 55.0,
+   "start": 0.25,
+   "bytes": 416405,
+   "lufs": -24.1,
+   "v": "7672aa746d",
+   "from": [
+    "55366_63266"
+   ]
+  },
+  "waterfall": {
+   "src": "assets/audio/waterfall.m4a",
+   "kind": "point",
+   "loop": 45.0,
+   "start": 0.25,
+   "bytes": 337656,
+   "lufs": -24.0,
+   "v": "99d6c773c1",
+   "from": [
+    "58662_67311"
+   ]
+  },
+  "stream": {
+   "src": "assets/audio/stream.m4a",
+   "kind": "point",
+   "loop": 48.0,
+   "start": 0.25,
+   "bytes": 357987,
+   "lufs": -24.0,
+   "v": "077da75ef8",
+   "from": [
+    "65016_75099"
+   ]
+  },
+  "leaves": {
+   "src": "assets/audio/leaves.m4a",
+   "kind": "point",
+   "loop": 53.0,
+   "start": 0.25,
+   "bytes": 402409,
+   "lufs": -24.0,
+   "v": "a9c133050c",
+   "from": [
+    "64336_74242"
+   ]
+  },
+  "traffic-far": {
+   "src": "assets/audio/traffic-far.m4a",
+   "kind": "point",
+   "loop": 57.0,
+   "start": 0.25,
+   "bytes": 336536,
+   "lufs": -24.0,
+   "v": "8df2827234",
+   "from": [
+    "20822_24168"
+   ]
+  },
+  "mooring": {
+   "src": "assets/audio/mooring.m4a",
+   "kind": "point",
+   "loop": 51.0,
+   "start": 0.25,
+   "bytes": 381443,
+   "lufs": -24.7,
+   "v": "f217cdaf1d",
+   "from": [
+    "53018_60587"
+   ]
+  },
+  "bell-otagi": {
+   "src": "assets/audio/bell-otagi.m4a",
+   "kind": "shot",
+   "dur": 12.6,
+   "bytes": 75983,
+   "lufs": -17.3,
+   "v": "6b0846511c",
+   "from": [
+    "70093_81640"
+   ]
+  },
+  "ship-horn": {
+   "src": "assets/audio/ship-horn.m4a",
+   "kind": "shot",
+   "dur": 10.3,
+   "bytes": 61774,
+   "lufs": -18.4,
+   "v": "dabbfb27a0",
+   "from": [
+    "72001_84085"
+   ]
+  },
+  "bund-clock": {
+   "src": "assets/audio/bund-clock.m4a",
+   "kind": "shot",
+   "dur": 16.5,
+   "bytes": 103988,
+   "lufs": -20.6,
+   "v": "80866fdd3a",
+   "from": [
+    "20822_24168"
+   ]
+  },
+  "thunder": {
+   "src": "assets/audio/thunder.m4a",
+   "kind": "shot",
+   "dur": 25.8,
+   "bytes": 151656,
+   "lufs": -27.7,
+   "v": "aaa14e20d9",
+   "from": [
+    "thunder12"
+   ]
+  },
+  "icefall": {
+   "src": "assets/audio/icefall.m4a",
+   "kind": "shot",
+   "dur": 18.0,
+   "bytes": 133019,
+   "lufs": -37.0,
+   "v": "f7dbf08628",
+   "from": [
+    "58692_67344"
+   ]
+  },
+  "lake-ice": {
+   "src": "assets/audio/lake-ice.m4a",
+   "kind": "shot",
+   "dur": 6.3,
+   "bytes": 34316,
+   "lufs": -30.2,
+   "v": "cd5f494462",
+   "from": [
+    "31033_35675"
+   ]
+  },
+  "robin": {
+   "src": "assets/audio/robin.m4a",
+   "kind": "shot",
+   "dur": 2.9,
+   "bytes": 22837,
+   "lufs": -19.9,
+   "v": "e665673b80",
+   "from": [
+    "robin"
+   ]
+  },
+  "neddicky": {
+   "src": "assets/audio/neddicky.m4a",
+   "kind": "shot",
+   "dur": 2.75,
+   "bytes": 21521,
+   "lufs": -17.2,
+   "v": "2e8d3ce81f",
+   "from": [
+    "neddicky"
+   ]
+  },
+  "barking-gecko": {
+   "src": "assets/audio/barking-gecko.m4a",
+   "kind": "shot",
+   "dur": 6.0,
+   "bytes": 44632,
+   "lufs": -28.9,
+   "v": "53bea2ca21",
+   "from": [
+    "gecko2"
+   ]
+  },
+  "wind-snow": {
+   "src": "assets/audio/wind-snow.m4a",
+   "kind": "bed",
+   "loop": 36.0,
+   "start": 0.25,
+   "bytes": 508920,
+   "head": {
+    "src": "assets/audio/wind-snow.head.m4a",
+    "loop": 9.0,
+    "start": 0.25,
+    "bytes": 72571,
+    "v": "44df95f58e"
+   },
+   "lufs": -24.0,
+   "v": "1663c7e65c",
+   "from": [
+    "abiskowind"
+   ]
+  },
+  "drip": {
+   "src": "assets/audio/drip.m4a",
+   "kind": "point",
+   "loop": 51.0,
+   "start": 0.25,
+   "bytes": 387646,
+   "lufs": -31.2,
+   "v": "36b5cfba0e",
+   "from": [
+    "11780_13838"
+   ]
+  },
+  "gull": {
+   "src": "assets/audio/gull.m4a",
+   "kind": "shot",
+   "dur": 2.95,
+   "bytes": 23125,
+   "lufs": -22.3,
+   "v": "6a829f6e8e",
+   "from": [
+    "gull_fuscus"
+   ]
+  },
+  "train-valley": {
+   "src": "assets/audio/train-valley.m4a",
+   "kind": "shot",
+   "dur": 56.0,
+   "bytes": 319338,
+   "lufs": -21.5,
+   "v": "543e96bcb1",
+   "from": [
+    "13907_16224"
+   ]
+  }
+ },
+ "sources": {
+  "65130_75224": {
+   "title": "Tromsdalstinden / Sálašoaivi in North Norway / Sápmi - Soft mountain winds",
+   "author": "anguscarlyle",
+   "source": "https://archive.org/details/aporee_65130_75224",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "58043_66544": {
+   "title": "5MXX+JW Valdivia, Chili - LCQA_AMB_VALDIVIA_FOREST PIN_WIND_AIRY_BIRDS_MS MKH MATRICED",
+   "author": "henry.yohann",
+   "source": "https://archive.org/details/aporee_58043_66544",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "36256_41588": {
+   "title": "Newborough / Niwbwrch, UK - Wind in the marram at Newborough / Niwbwrch",
+   "author": "nathan",
+   "source": "https://archive.org/details/aporee_36256_41588",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "44293_50371": {
+   "title": "Cafe Tissardmine, Tissardmine, Marokko - Desert Wind",
+   "author": "andrea",
+   "source": "https://archive.org/details/aporee_44293_50371",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "20599_23926": {
+   "title": "Wai Tan,Huangpu District - walk",
+   "author": "Wu, Tsan-Cheng",
+   "source": "https://archive.org/details/aporee_20599_23926",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "52829_60350": {
+   "title": "Quai Voltaire, Paris, France - (384) Waves of the Seine",
+   "author": "Piotrek Zyla",
+   "source": "https://archive.org/details/aporee_52829_60350",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "34352_39491": {
+   "title": "San Marco, 30100 Wenecja, Włochy - Gondolas bobbing on the waves",
+   "author": "Suavas Lewy",
+   "source": "https://archive.org/details/aporee_34352_39491",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "41074_46871": {
+   "title": "Επαρ.Οδ. Τήνου-Καλλονής 10, Τήνος 842 00, Ελλάδα - The Sound of Waves at seaside of Stavros",
+   "author": "liana_ea",
+   "source": "https://archive.org/details/aporee_41074_46871",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "58047_66548": {
+   "title": "7HJV+XG Valdivia, Chili - LCQA_AMB_PUNTA CURIÑANCO_MIRADOR_LARGE_OCEAN ROAR_BIG WAVES_ROCKS_BIRDS_MS MKH MATRICED",
+   "author": "henry.yohann",
+   "source": "https://archive.org/details/aporee_58047_66548",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "38523_44034": {
+   "title": "Kalk Bay Harbour, South Africa - Snapping Shrimps",
+   "author": "Neville Smithers",
+   "source": "https://archive.org/details/aporee_38523_44034",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "64069_73885": {
+   "title": "Pestana Grand, Funchal, Portugal - underwater - crustaceans",
+   "author": "alfa00",
+   "source": "https://archive.org/details/aporee_64069_73885",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "30282_34852": {
+   "title": "Cathédrale Notre-Dame de Reims, Frankrijk - Cathédrale Notre-Dame de Reims",
+   "author": "thefieldrec",
+   "source": "https://archive.org/details/aporee_30282_34852",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "58002_66467": {
+   "title": "5HJW+QW Valdivia, Chili - AMB_LANCOYEN_OCEAN_WAVES_ROCKS_CLOSE_2_MS MKH MATRICED",
+   "author": "henry.yohann",
+   "source": "https://archive.org/details/aporee_58002_66467",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "63151_72659": {
+   "title": "Viale Amerigo Vespucci, 56, 54033 Carrara MS, Italia - Midnight ocean waves",
+   "author": "isyizhou",
+   "source": "https://archive.org/details/aporee_63151_72659",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "37804_43263": {
+   "title": "Agiofaraggo Canyon Footpath, Festos 704 00, Greece - Waves on pebbles in Agiofarago",
+   "author": "Molfetas",
+   "source": "https://archive.org/details/aporee_37804_43263",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "55366_63266": {
+   "title": "Lac Butgenbach, Belgique - Small waves on the lake",
+   "author": "Flavien Gillié",
+   "source": "https://archive.org/details/aporee_55366_63266",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "58662_67311": {
+   "title": "Gufufoss, Seyðisfjörður, Island - Gufufoss",
+   "author": "yankrticka",
+   "source": "https://archive.org/details/aporee_58662_67311",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "65016_75099": {
+   "title": "5CCJ+2G Hollersbach im Pinzgau, Austria - Alpine Stream 1",
+   "author": "htuggle",
+   "source": "https://archive.org/details/aporee_65016_75099",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "64336_74242": {
+   "title": "Atlantic Aeneas, Ajia Napa 5330, Cypr - 1132 windy weather",
+   "author": "Piotrek Zyla",
+   "source": "https://archive.org/details/aporee_64336_74242",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "20822_24168": {
+   "title": "the Bund,Shanghai - environmental sounds",
+   "author": "Wu, Tsan-Cheng",
+   "source": "https://archive.org/details/aporee_20822_24168",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "53018_60587": {
+   "title": "Marina Deportiva del Puerto de Alicante, Alicante, Spain - (21 BI) Boats creaking and crackling + RF interferences",
+   "author": "Piotrek Zyla",
+   "source": "https://archive.org/details/aporee_53018_60587",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "70093_81640": {
+   "title": "Arrondissement d'Ukyō, Préfecture de Kyoto, Japon - Otagi Temple 3 bells for peace",
+   "author": "Flavien Gillié",
+   "source": "https://archive.org/details/aporee_70093_81640",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "72001_84085": {
+   "title": "Valparaíso, Valparaiso Region, Chile - Valparaíso, Harbour from the Hill, Cerro Baron",
+   "author": "Lefteris Krysalis",
+   "source": "https://archive.org/details/aporee_72001_84085",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "thunder12": {
+   "title": "Truenos y lluvia (sonido) 12.wav",
+   "author": "Luis Alvaz",
+   "source": "https://commons.wikimedia.org/wiki/File:Truenos_y_lluvia_(sonido)_12.wav",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "58692_67344": {
+   "title": "7XC8+6M Seyðisfjörður, Island - Falling ice",
+   "author": "yankrticka",
+   "source": "https://archive.org/details/aporee_58692_67344",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "31033_35675": {
+   "title": "Chuncheon Lake Ice Formation , Gangwon-do, South Korea - Chuncheon Lake Ice Formation",
+   "author": "abyssence",
+   "source": "https://archive.org/details/aporee_31033_35675",
+   "license": "Public domain (PDM 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/"
+  },
+  "robin": {
+   "title": "Erithacus rubecula (European Robin), Tulipan Crescent, Callander, Scotland, GB",
+   "author": "Kent P. McFarland",
+   "source": "https://www.inaturalist.org/observations/398075159",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "neddicky": {
+   "title": "Cisticola fulvicapilla silberbauer (Fynbos Neddicky), Karbonkelberg Hout Bay, Duiker Ridge",
+   "author": "Chris Vynbos",
+   "source": "https://www.inaturalist.org/observations/23585874",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "gecko2": {
+   "title": "Ptenopus garrulus (Common Barking Gecko), Sesriem, Namibia",
+   "author": "Eric Knight",
+   "source": "https://www.inaturalist.org/observations/138111726",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "abiskowind": {
+   "title": "20221229 - Abisko Turiststation at night - Wind and snow.wav",
+   "author": "Fabricio Cardenas",
+   "source": "https://commons.wikimedia.org/wiki/File:20221229_-_Abisko_Turiststation_at_night_-_Wind_and_snow.wav",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "11780_13838": {
+   "title": "Lithuania, Utena, ending rain",
+   "author": "alas23/sala",
+   "source": "https://archive.org/details/aporee_11780_13838",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  "gull_fuscus": {
+   "title": "Larus fuscus (Lesser Black-backed Gull), 5006 Bergen, Norway",
+   "author": "Jeremy Barker",
+   "source": "https://www.inaturalist.org/observations/307066042",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "13907_16224": {
+   "title": "Passing train approching the valley, near Děčín, Czech Republic - landscape_shaping_sound",
+   "author": "Robert Rehnig",
+   "source": "https://archive.org/details/aporee_13907_16224",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+  }
+ },
+ "places": {
+  "shanghai-bund": {
+   "target": -25,
+   "room": "open",
+   "bed": {
+    "file": "bund",
+    "yaw": 222,
+    "gain": 0,
+    "breath": 0.5
+   },
+   "sources": [
+    {
+     "file": "traffic-far",
+     "yaw": 35,
+     "pitch": 5,
+     "distance": 60,
+     "gain": 0,
+     "spread": 60
+    },
+    {
+     "file": "lake-lap",
+     "yaw": 205,
+     "pitch": -25,
+     "distance": 14,
+     "gain": -9,
+     "spread": 40
+    }
+   ],
+   "shots": [
+    {
+     "file": "ship-horn",
+     "yaw": [
+      130,
+      290
+     ],
+     "pitch": 0,
+     "distance": 700,
+     "every": [
+      100,
+      240
+     ],
+     "gain": 10
+    },
+    {
+     "file": "bund-clock",
+     "yaw": 332,
+     "pitch": 18,
+     "distance": 180,
+     "every": [
+      240,
+      540
+     ],
+     "gain": 6
+    }
+   ],
+   "note": {
+    "real": "Crowd, far traffic and the Customs House clock were recorded on the Bund itself.",
+    "generic": "River lapping (a Belgian lake) and the ship horn (Valparaiso harbour)."
+   },
+   "level": -4.0
+  },
+  "hulun-lake": {
+   "target": -27,
+   "room": "open",
+   "bed": {
+    "file": "wind-grass",
+    "yaw": 220,
+    "gain": -1,
+    "breath": 1.5
+   },
+   "sources": [
+    {
+     "file": "lake-lap",
+     "yaw": 75,
+     "pitch": -30,
+     "distance": 30,
+     "gain": 1,
+     "spread": 50
+    },
+    {
+     "file": "lake-lap",
+     "yaw": 320,
+     "pitch": -30,
+     "distance": 40,
+     "gain": 0,
+     "spread": 40
+    }
+   ],
+   "note": {
+    "generic": "Dune-grass wind (Wales) and small lake waves (Belgium)."
+   },
+   "level": -4.8
+  },
+  "arashiyama": {
+   "target": -28,
+   "room": "valley",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 240,
+    "gain": -5,
+    "breath": 2
+   },
+   "sources": [
+    {
+     "file": "stream",
+     "yaw": 163,
+     "pitch": -4,
+     "distance": 40,
+     "gain": 3,
+     "spread": 30
+    },
+    {
+     "file": "lake-lap",
+     "yaw": 260,
+     "pitch": -15,
+     "distance": 14,
+     "gain": -4,
+     "spread": 20
+    }
+   ],
+   "shots": [
+    {
+     "file": "bell-otagi",
+     "yaw": 253,
+     "pitch": 6,
+     "distance": 450,
+     "every": [
+      80,
+      200
+     ],
+     "gain": 9
+    }
+   ],
+   "note": {
+    "real": "The bell is from Otagi temple, about 2 km away; its bearing here is approximate.",
+    "generic": "Stream (Austria), lapping water (Belgium), wind."
+   },
+   "level": -4.8
+  },
+  "medeu-almaty": {
+   "target": -29,
+   "room": "valley",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 82,
+    "gain": 0,
+    "breath": 1.5
+   },
+   "sources": [
+    {
+     "file": "traffic-far",
+     "yaw": 150,
+     "pitch": -45,
+     "distance": 120,
+     "gain": -2,
+     "spread": 20
+    },
+    {
+     "file": "stream",
+     "yaw": 355,
+     "pitch": -45,
+     "distance": 160,
+     "gain": 1,
+     "spread": 0
+    }
+   ],
+   "note": {
+    "generic": "Mountain wind (Norway), valley road and river stand-ins."
+   },
+   "level": -6.2
+  },
+  "skazka-canyon": {
+   "target": -29,
+   "room": "open",
+   "bed": {
+    "file": "wind-desert",
+    "yaw": 10,
+    "gain": 0,
+    "breath": 1
+   },
+   "sources": [
+    {
+     "file": "surf-beach",
+     "yaw": 10,
+     "pitch": -8,
+     "distance": 900,
+     "gain": 6,
+     "spread": 50
+    }
+   ],
+   "note": {
+    "generic": "Desert wind (Morocco); a trace of shore towards Issyk-Kul (an Italian beach)."
+   },
+   "level": -6.1
+  },
+  "jeti-oguz": {
+   "target": -28,
+   "room": "valley",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 165,
+    "gain": 0,
+    "breath": 2
+   },
+   "sources": [
+    {
+     "file": "stream",
+     "yaw": 165,
+     "pitch": -12,
+     "distance": 180,
+     "gain": 5,
+     "spread": 20
+    }
+   ],
+   "note": {
+    "generic": "Conifer wind (Chile) and a valley stream (Austria)."
+   },
+   "level": -6.8
+  },
+  "zumsteinspitze": {
+   "target": -27,
+   "room": "open",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 300,
+    "gain": 0,
+    "breath": 2.5
+   },
+   "shots": [
+    {
+     "file": "icefall",
+     "yaw": [
+      265,
+      320
+     ],
+     "pitch": [
+      -20,
+      -8
+     ],
+     "distance": 260,
+     "every": [
+      70,
+      180
+     ],
+     "gain": 8
+    }
+   ],
+   "note": {
+    "generic": "Summit wind (Norway), falling ice (Iceland)."
+   },
+   "level": -3.0
+  },
+  "otemma-glacier": {
+   "target": -28,
+   "room": "valley",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 200,
+    "gain": -4,
+    "breath": 2
+   },
+   "sources": [
+    {
+     "file": "stream",
+     "yaw": 200,
+     "pitch": -28,
+     "distance": 220,
+     "gain": 6,
+     "spread": 40
+    },
+    {
+     "file": "waterfall",
+     "yaw": 330,
+     "pitch": -5,
+     "distance": 500,
+     "gain": 5,
+     "spread": 0
+    }
+   ],
+   "shots": [
+    {
+     "file": "icefall",
+     "yaw": [
+      320,
+      340
+     ],
+     "pitch": 5,
+     "distance": 300,
+     "every": [
+      90,
+      220
+     ],
+     "gain": 12
+    }
+   ],
+   "note": {
+    "generic": "Wind (Norway), meltwater (Austria), falling ice (Iceland)."
+   },
+   "level": -1.9
+  },
+  "fiamma-bregaglia": {
+   "target": -29,
+   "room": "valley",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 250,
+    "gain": 0,
+    "breath": 2.5
+   },
+   "sources": [
+    {
+     "file": "waterfall",
+     "yaw": 250,
+     "pitch": -25,
+     "distance": 700,
+     "gain": 6,
+     "spread": 20
+    }
+   ],
+   "note": {
+    "generic": "Ridge wind (Norway); distant falling water from the reservoir side is an assumption."
+   },
+   "level": -5.1
+  },
+  "obersee-glarus": {
+   "target": -31,
+   "room": "valley",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 45,
+    "gain": 0,
+    "breath": 2
+   },
+   "shots": [
+    {
+     "file": "lake-ice",
+     "yaw": [
+      140,
+      290
+     ],
+     "pitch": [
+      -10,
+      -3
+     ],
+     "distance": 90,
+     "every": [
+      35,
+      110
+     ],
+     "gain": 12,
+     "vary": 0.06
+    }
+   ],
+   "note": {
+    "generic": "Conifer wind (Chile), forming lake ice (Korea)."
+   },
+   "level": -9.3
+  },
+  "venice-molo": {
+   "target": -26,
+   "room": "open",
+   "bed": {
+    "file": "lagoon",
+    "yaw": 250,
+    "gain": 0,
+    "breath": 0.5
+   },
+   "sources": [
+    {
+     "file": "mooring",
+     "yaw": 262,
+     "pitch": -18,
+     "distance": 6,
+     "gain": -4,
+     "spread": 30
+    },
+    {
+     "file": "lake-lap",
+     "yaw": 215,
+     "pitch": -25,
+     "distance": 12,
+     "gain": -6,
+     "spread": 40
+    }
+   ],
+   "note": {
+    "real": "Gondolas bobbing on the waves, recorded at San Marco.",
+    "generic": "Extra rope and hull creaks (Alicante), close lapping (Belgium)."
+   },
+   "level": -5.6
+  },
+  "paris-bir-hakeim": {
+   "target": -27,
+   "room": "open",
+   "bed": {
+    "file": "seine",
+    "yaw": 105,
+    "gain": 0,
+    "breath": 0.5
+   },
+   "sources": [
+    {
+     "file": "traffic-far",
+     "yaw": 250,
+     "pitch": 8,
+     "distance": 40,
+     "gain": -3,
+     "spread": 50
+    },
+    {
+     "file": "lake-lap",
+     "yaw": 105,
+     "pitch": -35,
+     "distance": 12,
+     "gain": -6,
+     "spread": 40
+    }
+   ],
+   "note": {
+    "real": "Waves of the Seine recorded at Quai Voltaire, 3 km upstream.",
+    "generic": "Traffic (Shanghai), close lapping (Belgium)."
+   },
+   "level": -6.5
+  },
+  "loch-lomond": {
+   "target": -28,
+   "room": "valley",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 190,
+    "gain": -4,
+    "breath": 2
+   },
+   "sources": [
+    {
+     "file": "lake-lap",
+     "yaw": 120,
+     "pitch": -25,
+     "distance": 5,
+     "gain": 0,
+     "spread": 20
+    },
+    {
+     "file": "lake-lap",
+     "yaw": 215,
+     "pitch": -12,
+     "distance": 30,
+     "gain": 0,
+     "spread": 50
+    },
+    {
+     "file": "leaves",
+     "yaw": 25,
+     "pitch": 20,
+     "distance": 15,
+     "gain": -4,
+     "spread": 40
+    }
+   ],
+   "shots": [
+    {
+     "file": "robin",
+     "yaw": [
+      0,
+      50
+     ],
+     "pitch": [
+      8,
+      25
+     ],
+     "distance": 16,
+     "every": [
+      18,
+      55
+     ],
+     "gain": -6,
+     "vary": 0.02
+    }
+   ],
+   "note": {
+    "real": "European robin recorded at Callander, about 25 km away.",
+    "generic": "Lapping (Belgium), wind and leaves."
+   },
+   "level": -8.5
+  },
+  "abisko-rihtonjira": {
+   "target": -25,
+   "room": "open",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 160,
+    "gain": -8,
+    "breath": 2
+   },
+   "sources": [
+    {
+     "file": "waterfall",
+     "yaw": 250,
+     "pitch": -4,
+     "distance": 9,
+     "gain": 1,
+     "spread": 50
+    },
+    {
+     "file": "stream",
+     "yaw": 80,
+     "pitch": -22,
+     "distance": 6,
+     "gain": 0,
+     "spread": 30
+    }
+   ],
+   "note": {
+    "generic": "Waterfall (Iceland) and stream (Austria)."
+   },
+   "level": -3.6
+  },
+  "paros": {
+   "target": -26,
+   "room": "open",
+   "bed": {
+    "file": "cove",
+    "yaw": 280,
+    "gain": -3,
+    "breath": 1
+   },
+   "sources": [
+    {
+     "file": "pebbles",
+     "yaw": 95,
+     "pitch": -12,
+     "distance": 14,
+     "gain": 0,
+     "spread": 30
+    },
+    {
+     "file": "surf-beach",
+     "yaw": 245,
+     "pitch": -10,
+     "distance": 22,
+     "gain": 1,
+     "spread": 40
+    },
+    {
+     "file": "leaves",
+     "yaw": 150,
+     "pitch": 8,
+     "distance": 15,
+     "gain": -8,
+     "spread": 0
+    }
+   ],
+   "note": {
+    "real": "The bed is the sea at Stavros on Tinos, about 60 km away.",
+    "generic": "Pebble waves (Crete), beach (Tuscany), leaves (Cyprus)."
+   },
+   "level": -5.5
+  },
+  "poetto-cagliari": {
+   "target": -28,
+   "room": "open",
+   "bed": {
+    "file": "ocean-far",
+    "yaw": 110,
+    "gain": -2,
+    "breath": 1
+   },
+   "sources": [
+    {
+     "file": "surf-beach",
+     "yaw": 190,
+     "pitch": -40,
+     "distance": 60,
+     "gain": 2,
+     "spread": 30
+    },
+    {
+     "file": "surf-beach",
+     "yaw": 30,
+     "pitch": -40,
+     "distance": 70,
+     "gain": 1,
+     "spread": 30
+    },
+    {
+     "file": "traffic-far",
+     "yaw": 270,
+     "pitch": -30,
+     "distance": 200,
+     "gain": -2,
+     "spread": 40
+    }
+   ],
+   "note": {
+    "generic": "Sea from above (Chile), beach (Tuscany), traffic (Shanghai)."
+   },
+   "level": -6.6
+  },
+  "laon-cathedral": {
+   "target": -30,
+   "room": "cathedral",
+   "bed": {
+    "file": "cathedral",
+    "yaw": 0,
+    "gain": 0,
+    "breath": 0.3
+   },
+   "note": {
+    "generic": "The room tone is Reims cathedral, a sister building about 45 km away. Distant visitors can be heard."
+   },
+   "level": -9.4
+  },
+  "table-mountain": {
+   "target": -28,
+   "room": "open",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 290,
+    "gain": 0,
+    "breath": 2.5
+   },
+   "shots": [
+    {
+     "file": "neddicky",
+     "yaw": [
+      70,
+      190
+     ],
+     "pitch": [
+      -12,
+      0
+     ],
+     "distance": 26,
+     "every": [
+      22,
+      70
+     ],
+     "gain": -11,
+     "vary": 0.02
+    }
+   ],
+   "note": {
+    "real": "Neddicky (a fynbos warbler) recorded at Hout Bay, below the mountain.",
+    "generic": "Wind (Norway)."
+   },
+   "level": -4.2
+  },
+  "goegap-night": {
+   "target": -32,
+   "room": "open",
+   "bed": {
+    "file": "wind-desert",
+    "yaw": 165,
+    "gain": -4,
+    "breath": 1
+   },
+   "shots": [
+    {
+     "file": "barking-gecko",
+     "yaw": [
+      0,
+      360
+     ],
+     "pitch": [
+      -6,
+      0
+     ],
+     "distance": 40,
+     "every": [
+      14,
+      45
+     ],
+     "gain": 0,
+     "vary": 0.05
+    },
+    {
+     "file": "barking-gecko",
+     "yaw": [
+      0,
+      360
+     ],
+     "pitch": [
+      -4,
+      0
+     ],
+     "distance": 120,
+     "every": [
+      20,
+      60
+     ],
+     "gain": 3,
+     "vary": 0.05
+    }
+   ],
+   "note": {
+    "real": "Barking geckos (Ptenopus garrulus), recorded at Sesriem in Namibia, several hundred km north; the species lives here too.",
+    "generic": "Desert wind (Morocco)."
+   },
+   "level": -4.9
+  },
+  "cape-of-good-hope": {
+   "target": -24,
+   "room": "open",
+   "bed": {
+    "file": "ocean-far",
+    "yaw": 70,
+    "gain": 0,
+    "breath": 1
+   },
+   "sources": [
+    {
+     "file": "surf-rocks",
+     "yaw": 90,
+     "pitch": -28,
+     "distance": 45,
+     "gain": 3,
+     "spread": 60
+    },
+    {
+     "file": "surf-rocks",
+     "yaw": 325,
+     "pitch": -15,
+     "distance": 140,
+     "gain": 2,
+     "spread": 40
+    }
+   ],
+   "note": {
+    "generic": "Pacific swell heard from a cliff, and waves on rocks, both near Valdivia, Chile."
+   },
+   "level": -3.7
+  },
+  "barranca-huentitan": {
+   "target": -28,
+   "room": "valley",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 95,
+    "gain": -1,
+    "breath": 2
+   },
+   "sources": [
+    {
+     "file": "stream",
+     "yaw": 90,
+     "pitch": -22,
+     "distance": 420,
+     "gain": 5,
+     "spread": 40
+    },
+    {
+     "file": "traffic-far",
+     "yaw": 220,
+     "pitch": 0,
+     "distance": 200,
+     "gain": -2,
+     "spread": 50
+    }
+   ],
+   "shots": [
+    {
+     "file": "thunder",
+     "yaw": [
+      10,
+      60
+     ],
+     "pitch": 8,
+     "distance": 900,
+     "every": [
+      60,
+      160
+     ],
+     "gain": 17
+    },
+    {
+     "file": "thunder",
+     "yaw": [
+      280,
+      320
+     ],
+     "pitch": 8,
+     "distance": 1400,
+     "every": [
+      90,
+      240
+     ],
+     "gain": 17
+    }
+   ],
+   "note": {
+    "real": "Thunder recorded in Aguascalientes, about 180 km away.",
+    "generic": "Wind, river and city stand-ins."
+   },
+   "level": -5.7
+  },
+  "volcan-yates": {
+   "target": -28,
+   "room": "valley",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 90,
+    "gain": 0,
+    "breath": 2.5
+   },
+   "shots": [
+    {
+     "file": "icefall",
+     "yaw": [
+      0,
+      20
+     ],
+     "pitch": -30,
+     "distance": 300,
+     "every": [
+      60,
+      160
+     ],
+     "gain": 11
+    },
+    {
+     "file": "icefall",
+     "yaw": [
+      200,
+      220
+     ],
+     "pitch": -30,
+     "distance": 350,
+     "every": [
+      90,
+      220
+     ],
+     "gain": 11
+    }
+   ],
+   "note": {
+    "generic": "Summit wind (Norway), falling ice (Iceland)."
+   },
+   "level": -5.1
+  },
+  "heron-island": {
+   "target": -28,
+   "room": "water",
+   "bed": {
+    "file": "reef",
+    "yaw": 205,
+    "gain": 0,
+    "breath": 0.5,
+    "rear": -2
+   },
+   "note": {
+    "generic": "Snapping shrimp (South Africa) and underwater swell (Madeira): the same kinds of sound as this reef, from other seas."
+   },
+   "level": -2.0
+  },
+  "lady-elliot-island": {
+   "target": -27,
+   "room": "water",
+   "bed": {
+    "file": "reef",
+    "yaw": 285,
+    "gain": -1,
+    "breath": 0.5,
+    "rear": -2
+   },
+   "sources": [
+    {
+     "file": "lake-lap",
+     "yaw": 230,
+     "pitch": 3,
+     "distance": 3,
+     "gain": -5,
+     "spread": 70
+    }
+   ],
+   "note": {
+    "generic": "Snapping shrimp (South Africa), swell (Madeira), ripples at the surface (Belgium)."
+   },
+   "level": -3.0
+  },
+  "taurus-littrow": {
+   "silent": true,
+   "note": {
+    "generic": "No air, no sound. The silence is deliberate."
+   }
+  },
+  "south-pole": {
+   "target": -32,
+   "room": "open",
+   "bed": {
+    "file": "wind-snow",
+    "yaw": 20,
+    "gain": 0,
+    "breath": 2
+   },
+   "note": {
+    "generic": "Wind driving snow in the polar night, recorded at Abisko, 68 degrees north. Its bearing (from the open plain, away from the station) is an assumption."
+   },
+   "level": -10.9
+  },
+  "machapuchare": {
+   "target": -29,
+   "room": "open",
+   "bed": {
+    "file": "wind-grass",
+    "yaw": 225,
+    "gain": 0,
+    "breath": 2.5
+   },
+   "note": {
+    "generic": "Wind in dune grass (Wales), coming up from the valley side. The mule bell of the story is not heard: there is no honest recording of one."
+   },
+   "level": -6.3
+  },
+  "lofoten-hamnoy": {
+   "target": -30,
+   "room": "valley",
+   "bed": {
+    "file": "ocean-far",
+    "yaw": 0,
+    "gain": -9,
+    "breath": 1,
+    "lowpass": 2200
+   },
+   "sources": [
+    {
+     "file": "lake-lap",
+     "yaw": 238,
+     "pitch": -25,
+     "distance": 60,
+     "gain": 2,
+     "spread": 30
+    },
+    {
+     "file": "lake-lap",
+     "yaw": 350,
+     "pitch": -15,
+     "distance": 100,
+     "gain": 2,
+     "spread": 50
+    }
+   ],
+   "shots": [
+    {
+     "file": "gull",
+     "yaw": [
+      285,
+      390
+     ],
+     "pitch": [
+      -6,
+      12
+     ],
+     "distance": 130,
+     "every": [
+      28,
+      90
+     ],
+     "gain": 2,
+     "vary": 0.03
+    },
+    {
+     "file": "gull",
+     "yaw": [
+      215,
+      265
+     ],
+     "pitch": [
+      -14,
+      4
+     ],
+     "distance": 260,
+     "every": [
+      60,
+      170
+     ],
+     "gain": 3,
+     "vary": 0.04
+    }
+   ],
+   "note": {
+    "real": "Lesser black-backed gull recorded in Bergen; the species breeds along this whole coast.",
+    "generic": "Open sea beyond the road (Chile), water on the skerry and the near shore (Belgium)."
+   },
+   "level": -3.5
+  },
+  "grenzgletscher": {
+   "target": -29,
+   "room": "valley",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 165,
+    "gain": 0,
+    "breath": 2.5
+   },
+   "shots": [
+    {
+     "file": "icefall",
+     "yaw": [
+      140,
+      240
+     ],
+     "pitch": [
+      -45,
+      -20
+     ],
+     "distance": 220,
+     "every": [
+      55,
+      150
+     ],
+     "gain": 11
+    },
+    {
+     "file": "icefall",
+     "yaw": [
+      175,
+      205
+     ],
+     "pitch": 3,
+     "distance": 1200,
+     "every": [
+      120,
+      300
+     ],
+     "gain": 18
+    }
+   ],
+   "note": {
+    "generic": "Mountain wind (Norway) coming down the glacier, falling ice (Iceland) in the crevasse field and the seracs above it."
+   },
+   "level": -5.8
+  },
+  "rhone-fog": {
+   "target": -31,
+   "room": "valley",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 104,
+    "gain": -4,
+    "breath": 1.5,
+    "lowpass": 2500
+   },
+   "sources": [
+    {
+     "file": "traffic-far",
+     "yaw": 243,
+     "pitch": -30,
+     "distance": 500,
+     "gain": 5,
+     "spread": 40
+    },
+    {
+     "file": "traffic-far",
+     "yaw": 345,
+     "pitch": -45,
+     "distance": 420,
+     "gain": 2,
+     "spread": 30
+    }
+   ],
+   "shots": [
+    {
+     "file": "train-valley",
+     "yaw": 225,
+     "pitch": -25,
+     "distance": 900,
+     "every": [
+      70,
+      200
+     ],
+     "gain": 11,
+     "lowpass": 700
+    }
+   ],
+   "note": {
+    "generic": "High air (Norway), the motorway and the town under the fog (Shanghai), and a train heard from a hillside above the Elbe (Czech Republic)."
+   },
+   "level": -4.5
+  },
+  "santorini-imerovigli": {
+   "target": -28,
+   "room": "open",
+   "bed": {
+    "file": "wind-grass",
+    "yaw": 330,
+    "gain": 0,
+    "breath": 2.5
+   },
+   "sources": [
+    {
+     "file": "surf-rocks",
+     "yaw": 20,
+     "pitch": -43,
+     "distance": 260,
+     "gain": 6,
+     "spread": 40
+    },
+    {
+     "file": "surf-rocks",
+     "yaw": 325,
+     "pitch": -40,
+     "distance": 240,
+     "gain": 6,
+     "spread": 40
+    }
+   ],
+   "note": {
+    "generic": "Grass wind (Wales) rising from the caldera, waves on the rocks far below (Chile)."
+   },
+   "level": -5.9
+  },
+  "misty-pines": {
+   "target": -32,
+   "room": "open",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 185,
+    "gain": -2,
+    "breath": 1.5,
+    "lowpass": 3500
+   },
+   "sources": [
+    {
+     "file": "drip",
+     "yaw": 165,
+     "pitch": 5,
+     "distance": 6,
+     "gain": 4,
+     "spread": 0
+    },
+    {
+     "file": "drip",
+     "yaw": 272,
+     "pitch": 5,
+     "distance": 9,
+     "gain": 2,
+     "spread": 20
+    }
+   ],
+   "note": {
+    "generic": "Conifer wind (Chile); drops falling from wet trees in a forest (Lithuania), placed under the two nearest crowns."
+   },
+   "level": -9.9
+  },
+  "drakensberg-forest": {
+   "target": -28,
+   "room": "open",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 200,
+    "gain": -7,
+    "breath": 1.5
+   },
+   "sources": [
+    {
+     "file": "stream",
+     "yaw": 40,
+     "pitch": -35,
+     "distance": 4,
+     "gain": 0,
+     "spread": 25
+    },
+    {
+     "file": "stream",
+     "yaw": 222,
+     "pitch": -5,
+     "distance": 12,
+     "gain": 0,
+     "spread": 0
+    },
+    {
+     "file": "lake-lap",
+     "yaw": 160,
+     "pitch": -42,
+     "distance": 4,
+     "gain": -8,
+     "spread": 20
+    }
+   ],
+   "note": {
+    "generic": "Alpine stream (Austria) where the water runs in the picture, slow water between the stones (Belgium), wind in the crowns (Chile)."
+   },
+   "level": -7.1
+  },
+  "maunakea": {
+   "target": -30,
+   "room": "open",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 350,
+    "gain": 0,
+    "breath": 2.5
+   },
+   "note": {
+    "generic": "Summit wind (Norway). The sun sets at yaw 178, so the trade wind comes from behind the hero view."
+   },
+   "level": -6.1
+  }
+ },
+ "fallback": {
+  "wind": {
+   "target": -28,
+   "room": "open",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 0,
+    "gain": 0,
+    "breath": 2
+   },
+   "note": {},
+   "level": -6.4
+  },
+  "city": {
+   "target": -28,
+   "room": "open",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 0,
+    "gain": -4,
+    "breath": 2
+   },
+   "sources": [
+    {
+     "file": "traffic-far",
+     "yaw": 0,
+     "pitch": -10,
+     "distance": 60,
+     "gain": 0,
+     "spread": 60
+    }
+   ],
+   "note": {},
+   "level": -3.6
+  },
+  "water": {
+   "target": -28,
+   "room": "open",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 0,
+    "gain": -5,
+    "breath": 2
+   },
+   "sources": [
+    {
+     "file": "stream",
+     "yaw": 0,
+     "pitch": -10,
+     "distance": 20,
+     "gain": 0,
+     "spread": 30
+    }
+   ],
+   "note": {},
+   "level": -3.8
+  },
+  "ocean": {
+   "target": -26,
+   "room": "open",
+   "bed": {
+    "file": "ocean-far",
+    "yaw": 0,
+    "gain": 0,
+    "breath": 1
+   },
+   "note": {},
+   "level": -5.2
+  },
+  "snow": {
+   "target": -29,
+   "room": "open",
+   "bed": {
+    "file": "wind-ridge",
+    "yaw": 0,
+    "gain": 0,
+    "breath": 2
+   },
+   "note": {},
+   "level": -5.7
+  },
+  "night": {
+   "target": -31,
+   "room": "open",
+   "bed": {
+    "file": "wind-desert",
+    "yaw": 0,
+    "gain": 0,
+    "breath": 1
+   },
+   "note": {},
+   "level": -8.0
+  },
+  "desert": {
+   "target": -30,
+   "room": "open",
+   "bed": {
+    "file": "wind-desert",
+    "yaw": 0,
+    "gain": 0,
+    "breath": 1
+   },
+   "note": {},
+   "level": -7.0
+  },
+  "forest": {
+   "target": -29,
+   "room": "open",
+   "bed": {
+    "file": "wind-pines",
+    "yaw": 0,
+    "gain": 0,
+    "breath": 2
+   },
+   "note": {},
+   "level": -7.4
+  }
+ }
+}

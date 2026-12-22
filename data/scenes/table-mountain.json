@@ -1,0 +1,33 @@
+{
+ "notes": "Soul: the edge of the plateau with the whole Atlantic shining below. Moving: light on the far sea, high cloud, a little wind in the fynbos. Still on purpose: the sandstone, the city, Lion's Head.",
+ "wind": {
+  "dir": 300,
+  "speed": 0.45,
+  "gust": 0.5
+ },
+ "sun": {
+  "yaw": 229.5,
+  "pitch": 12.5,
+  "strength": 1,
+  "hold": 7
+ },
+ "clouds": {
+  "speed": 0.4,
+  "evolve": 0.4
+ },
+ "water": {
+  "height": 600,
+  "chop": 0.3,
+  "swell": 0.3,
+  "scale": 6,
+  "calm": 0.1,
+  "patches": 0.3,
+  "mirror": 0.1,
+  "reflect": 0.7,
+  "glitter": 0.05
+ },
+ "foliage": {
+  "sway": 0.45,
+  "flutter": 0.4
+ }
+}

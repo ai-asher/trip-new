@@ -1,0 +1,32 @@
+{
+ "notes": "Soul: a low sun over a sea of cloud, seen from above the weather. Only the cloud moves, slowly. Still on purpose: domes, cinder cones, snow, pipes. (This replaced a night photo; the old star recipe does not fit.)",
+ "eye": 1.6,
+ "wind": {
+  "dir": 250,
+  "speed": 0.25
+ },
+ "sun": {
+  "yaw": 172,
+  "pitch": 1,
+  "strength": 0.4
+ },
+ "clouds": {
+  "speed": 0.3,
+  "evolve": 0.5
+ },
+ "still": [
+  {
+   "path": [
+    [
+     294.5,
+     -4
+    ],
+    [
+     294.5,
+     -1
+    ]
+   ],
+   "width": 2.5
+  }
+ ]
+}

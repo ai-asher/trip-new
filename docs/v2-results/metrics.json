@@ -1,0 +1,44 @@
+{
+ "desktop": {
+  "orbitMs": 3524,
+  "orbitBytes": 2488808,
+  "orbitReqs": 39,
+  "idle6sBytes": 13791796,
+  "orbitFps": {
+   "fps": 120,
+   "worst": 10
+  },
+  "firstClickToGroundMs": 6986,
+  "groundBytes": 16105457,
+  "groundFps": {
+   "fps": 120,
+   "worst": 25
+  },
+  "ground8sBytes": 21490212,
+  "repeatClickToGroundMs": 3859,
+  "heapMB": 16,
+  "totalBytes": 23711074,
+  "errors": []
+ },
+ "phone": {
+  "orbitMs": 3518,
+  "orbitBytes": 2488808,
+  "orbitReqs": 39,
+  "idle6sBytes": 5597253,
+  "orbitFps": {
+   "fps": 120,
+   "worst": 10
+  },
+  "firstClickToGroundMs": 7005,
+  "groundBytes": 7910914,
+  "groundFps": {
+   "fps": 120,
+   "worst": 10
+  },
+  "ground8sBytes": 8988735,
+  "repeatClickToGroundMs": 3850,
+  "heapMB": 16,
+  "totalBytes": 11209597,
+  "errors": []
+ }
+}

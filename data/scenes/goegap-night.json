@@ -1,0 +1,17 @@
+{
+ "notes": "Soul: the desert sky turning, with a rare meteor. The scrub stirs faintly. Still on purpose: hills and rocks.",
+ "wind": {
+  "dir": 200,
+  "speed": 0.15
+ },
+ "stars": {
+  "twinkle": 0.65,
+  "turn": 1,
+  "polePitch": 30,
+  "meteors": 75
+ },
+ "foliage": {
+  "sway": 0.25,
+  "flutter": 0.1
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "notes": "Soul: folded clay hills between a hazy sky and a lake. A cloud shadow crosses the folds slowly; the lake ripples at the edge of sight. Still on purpose: all of the land.",
+ "eye": 100,
+ "wind": {
+  "dir": 70,
+  "speed": 0.25
+ },
+ "sun": {
+  "yaw": 245,
+  "pitch": 40,
+  "strength": 0.3
+ },
+ "shade": {
+  "strength": 0.27,
+  "scale": 5,
+  "speed": 0.6,
+  "warmth": 0.3
+ },
+ "water": {
+  "height": 100,
+  "chop": 0.25,
+  "swell": 0.2,
+  "scale": 4,
+  "mirror": 0.25,
+  "patches": 0.6,
+  "reflect": 0.5
+ }
+}

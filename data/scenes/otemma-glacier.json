@@ -1,0 +1,7 @@
+{
+ "notes": "Soul: cloud shadows crossing a river of ice. Only the clouds and their shadows move. Still on purpose: the glacier itself; its slowness is the point. No blowing snow: it is bare summer ice.",
+ "wind": { "dir": 60, "speed": 0.4 },
+ "sun": { "yaw": 128, "pitch": 11, "strength": 0.6, "hold": 10 },
+ "clouds": { "speed": 0.4, "evolve": 0.45 },
+ "shade": { "strength": 0.38, "scale": 3, "speed": 0.8, "warmth": 0.35 }
+}

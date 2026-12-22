@@ -1,0 +1,26 @@
+[
+ {
+  "class": "veg",
+  "op": "keep",
+  "polygon": [
+   [
+    212,
+    -4
+   ],
+   [
+    212,
+    40
+   ],
+   [
+    338,
+    40
+   ],
+   [
+    338,
+    -4
+   ]
+  ],
+  "feather": 4,
+  "note": "only the near bank; the hillside across the river stays still"
+ }
+]

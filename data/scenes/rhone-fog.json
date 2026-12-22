@@ -1,0 +1,94 @@
+{
+ "notes": "Soul: a sea of fog filling the valley, breathing under the last light on the ridge. Only the fog moves, always, slowly. Still on purpose: the mountains, the glow on the ridge, the clear sky, the towns. The steam column over the works is held: drifting, it would split in two.",
+ "eye": 200,
+ "wind": {
+  "dir": 85,
+  "speed": 0.3
+ },
+ "clouds": {
+  "speed": 0.8,
+  "evolve": 0.9,
+  "rock": 0.035,
+  "below": [
+   {
+    "path": [
+     [
+      20,
+      -32
+     ],
+     [
+      55,
+      -31
+     ],
+     [
+      85,
+      -25
+     ],
+     [
+      115,
+      -25
+     ],
+     [
+      150,
+      -34
+     ],
+     [
+      190,
+      -33
+     ],
+     [
+      225,
+      -28
+     ]
+    ],
+    "width": 26
+   },
+   {
+    "path": [
+     [
+      88,
+      -5
+     ],
+     [
+      94,
+      -14
+     ]
+    ],
+    "width": 14
+   },
+   {
+    "path": [
+     [
+      60,
+      -52
+     ],
+     [
+      120,
+      -55
+     ],
+     [
+      190,
+      -54
+     ]
+    ],
+    "width": 24
+   }
+  ],
+  "above": 0
+ },
+ "still": [
+  {
+   "path": [
+    [
+     176.5,
+     -24
+    ],
+    [
+     176.5,
+     -38
+    ]
+   ],
+   "width": 20
+  }
+ ]
+}

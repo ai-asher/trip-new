@@ -3,6 +3,7 @@
 const STRIP_BYTES = 4 << 20;
 const MAX_FULL = 3;       // places whose 4096 px blob is kept
 const MAX_PREVIEW = 16;
+const MAX_READY = 3;      // previews kept decoded, about 8 MB each
 
 export function createLoader() {
   const cache = new Map(); // url -> { promise, blob, ctrl, kind, progress, listeners }
@@ -57,7 +58,7 @@ export function createLoader() {
   }
 
   function trim() {
-    for (const [kind, max] of [['src', MAX_FULL], ['preview', MAX_PREVIEW], ['hi', 1]]) {
+    for (const [kind, max] of [['src', MAX_FULL], ['preview', MAX_PREVIEW], ['hi', 1], ['mask', 8]]) {
       const urls = [...cache].filter(([, e]) => e.kind === kind && e.blob).map(([u]) => u);
       while (urls.length > max) cache.delete(urls.shift());
     }
@@ -99,14 +100,14 @@ export function createLoader() {
   }
 
   /** -> { width, height, rows, strips: ImageBitmap[] | [HTMLImageElement] } */
-  async function decode(blob) {
+  async function decode(blob, { thumb } = {}) {
     const w = getWorker();
     if (w) {
       try {
         return await new Promise((resolve, reject) => {
           const id = ++seq;
           pending.set(id, { resolve, reject });
-          w.postMessage({ id, blob, stripBytes: STRIP_BYTES });
+          w.postMessage({ id, blob, stripBytes: STRIP_BYTES, thumb });
         });
       } catch { /* fall through to the main thread */ }
     }
@@ -115,11 +116,39 @@ export function createLoader() {
       const img = new Image();
       img.src = url;
       await img.decode();
-      return { width: img.naturalWidth, height: img.naturalHeight, rows: img.naturalHeight, strips: [img] };
+      let red = null;
+      if (thumb) {
+        const cv = Object.assign(document.createElement('canvas'), { width: thumb[0], height: thumb[1] }), c = cv.getContext('2d');
+        c.drawImage(img, 0, 0, ...thumb);
+        red = Uint8Array.from({ length: thumb[0] * thumb[1] }, ((d) => (_, i) => d[i * 4])(c.getImageData(0, 0, ...thumb).data));
+      }
+      return { width: img.naturalWidth, height: img.naturalHeight, rows: img.naturalHeight, strips: [img], red };
     } finally { URL.revokeObjectURL(url); }
   }
 
+  // Pictures decoded ahead of time (previews of places being considered), waiting to be taken once.
+  const ready = new Map(); // url -> Promise<decoded>
+  const drop = (url) => { ready.get(url)?.then((d) => d.strips.forEach((b) => b.close?.()), () => {}); ready.delete(url); };
+  /** Fetch and decode ahead. Resolves when decoded; the pixels wait for `takeDecoded`. */
+  function decodeAhead(url, kind) {
+    let p = ready.get(url);
+    if (!p) {
+      p = get(url, kind).then((blob) => decode(blob));
+      p.catch(() => { if (ready.get(url) === p) ready.delete(url); });
+    }
+    ready.delete(url); ready.set(url, p);
+    while (ready.size > MAX_READY) drop(ready.keys().next().value);
+    return p;
+  }
+  /** Hand over a picture decoded ahead, or null. The caller owns its strips. */
+  function takeDecoded(url) {
+    const p = ready.get(url) ?? null;
+    ready.delete(url);
+    return p;
+  }
+
   function dispose() {
+    [...ready.keys()].forEach(drop);
     cancelExcept([]);
     cache.clear();
     worker?.terminate();
@@ -128,5 +157,5 @@ export function createLoader() {
     pending.clear();
   }
 
-  return { get, cancel, cancelExcept, decode, dispose };
+  return { get, cancel, cancelExcept, decode, decodeAhead, takeDecoded, dispose };
 }

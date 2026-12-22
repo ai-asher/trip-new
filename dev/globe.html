@@ -21,8 +21,8 @@
 <div id="label"></div>
 <div id="ui">
   <select id="place" aria-label="place"></select>
-  <button data-do="focus">focus</button><button data-do="dive">dive</button><button data-do="ascend">ascend</button>
-  <button data-do="tour">dive + ascend</button><button data-do="pause">pause</button>
+  <button data-do="focus">focus</button><button data-do="dive">dive</button><button data-do="short">short</button><button data-do="ascend">ascend</button>
+  <button data-do="skip">skip</button><button data-do="tour">there + back</button><button data-do="pause">pause</button><button data-do="stream">stream</button>
   <span id="stat"></span>
 </div>
 <script type="module">
@@ -55,20 +55,26 @@ for (const p of places) sel.add(new Option(p.name, p.id));
 const t0 = performance.now();
 let shown = null;
 const globe = await createGlobe($('#stage'), places, {
-  onSelect: (p) => { sel.value = p.id; globe.focus(p.id); shown = p; },
+  opening: new URLSearchParams(location.search).get('opening') ?? 'full',
+  onSelect: (p, { double }) => { sel.value = p.id; shown = p; if (double) globe.dive(p.id); else globe.focus(p.id); },
+  onCue: (name, t) => { (window.__cues ??= []).push([name, Math.round(performance.now() - t0), Math.round(t.remaining)]); },
+  onInteract: () => { window.__interacted = (window.__interacted ?? 0) + 1; },
   onHover: (p) => { shown = p; },
   onReady: () => { window.__ready = performance.now() - t0; },
 });
 window.globe = globe; window.places = places;
 
-let paused = false, busy = false;
+let paused = false, busy = false, streaming = true;
 $('#ui').addEventListener('click', async (e) => {
   const act = e.target.dataset?.do;
+  if (act === 'skip') { globe.skip(); return; }
   if (!act || busy) return;
+  if (act === 'stream') { streaming = !streaming; globe.setStreaming(streaming); e.target.style.textDecoration = streaming ? '' : 'line-through'; return; }
   if (act === 'pause') { paused = !paused; globe.setActive(!paused); return; }
   busy = true;
   try {
     if (act === 'tour') { await globe.dive(sel.value); await new Promise((r) => setTimeout(r, 400)); await globe.ascend(sel.value); }
+    else if (act === 'short') await globe.dive(sel.value, { speed: 'short' });
     else await globe[act](sel.value);
   } finally { busy = false; }
 });

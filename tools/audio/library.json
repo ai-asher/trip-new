@@ -1,0 +1,364 @@
+{
+ "wind-ridge": {
+  "src": "assets/audio/wind-ridge.m4a",
+  "kind": "bed",
+  "loop": 48.0,
+  "start": 0.25,
+  "bytes": 669120,
+  "head": {
+   "src": "assets/audio/wind-ridge.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 74957,
+   "v": "93b061ddbf"
+  },
+  "lufs": -24.0,
+  "v": "bb5150b7ea"
+ },
+ "wind-pines": {
+  "src": "assets/audio/wind-pines.m4a",
+  "kind": "bed",
+  "loop": 60.0,
+  "start": 0.25,
+  "bytes": 769376,
+  "head": {
+   "src": "assets/audio/wind-pines.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 64971,
+   "v": "ac3dc8f88b"
+  },
+  "lufs": -24.0,
+  "v": "6bc760b55b"
+ },
+ "wind-grass": {
+  "src": "assets/audio/wind-grass.m4a",
+  "kind": "bed",
+  "loop": 59.0,
+  "start": 0.25,
+  "bytes": 773325,
+  "head": {
+   "src": "assets/audio/wind-grass.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 66749,
+   "v": "fe447bb18b"
+  },
+  "lufs": -24.0,
+  "v": "ecf99231e7"
+ },
+ "wind-desert": {
+  "src": "assets/audio/wind-desert.m4a",
+  "kind": "bed",
+  "loop": 61.0,
+  "start": 0.25,
+  "bytes": 846112,
+  "head": {
+   "src": "assets/audio/wind-desert.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 71440,
+   "v": "45c860169b"
+  },
+  "lufs": -24.0,
+  "v": "a4e751682f"
+ },
+ "bund": {
+  "src": "assets/audio/bund.m4a",
+  "kind": "bed",
+  "loop": 56.0,
+  "start": 0.25,
+  "bytes": 783199,
+  "head": {
+   "src": "assets/audio/bund.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 74504,
+   "v": "2f1deac47c"
+  },
+  "lufs": -23.9,
+  "v": "378686b5ac"
+ },
+ "seine": {
+  "src": "assets/audio/seine.m4a",
+  "kind": "bed",
+  "loop": 62.0,
+  "start": 0.25,
+  "bytes": 858479,
+  "head": {
+   "src": "assets/audio/seine.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 66738,
+   "v": "d963a9146b"
+  },
+  "lufs": -24.0,
+  "v": "cbe29a41ea"
+ },
+ "lagoon": {
+  "src": "assets/audio/lagoon.m4a",
+  "kind": "bed",
+  "loop": 66.0,
+  "start": 0.25,
+  "bytes": 916277,
+  "head": {
+   "src": "assets/audio/lagoon.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 73698,
+   "v": "57fb65ca5a"
+  },
+  "lufs": -24.0,
+  "v": "d5920ec523"
+ },
+ "cove": {
+  "src": "assets/audio/cove.m4a",
+  "kind": "bed",
+  "loop": 63.0,
+  "start": 0.25,
+  "bytes": 874006,
+  "head": {
+   "src": "assets/audio/cove.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 74286,
+   "v": "08a047e819"
+  },
+  "lufs": -24.0,
+  "v": "bd09b0ca9c"
+ },
+ "ocean-far": {
+  "src": "assets/audio/ocean-far.m4a",
+  "kind": "bed",
+  "loop": 60.0,
+  "start": 0.25,
+  "bytes": 768471,
+  "head": {
+   "src": "assets/audio/ocean-far.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 63706,
+   "v": "4378763563"
+  },
+  "lufs": -24.0,
+  "v": "cfead6a1a8"
+ },
+ "reef": {
+  "src": "assets/audio/reef.m4a",
+  "kind": "bed",
+  "loop": 60.0,
+  "start": 0.25,
+  "bytes": 916281,
+  "head": {
+   "src": "assets/audio/reef.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 73007,
+   "v": "1f3e90b188"
+  },
+  "lufs": -27.3,
+  "v": "05c5a0bb14"
+ },
+ "cathedral": {
+  "src": "assets/audio/cathedral.m4a",
+  "kind": "bed",
+  "loop": 62.0,
+  "start": 0.25,
+  "bytes": 796314,
+  "head": {
+   "src": "assets/audio/cathedral.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 64318,
+   "v": "a2b7333d25"
+  },
+  "lufs": -24.0,
+  "v": "c72f1137cf"
+ },
+ "surf-rocks": {
+  "src": "assets/audio/surf-rocks.m4a",
+  "kind": "point",
+  "loop": 67.0,
+  "start": 0.25,
+  "bytes": 504343,
+  "lufs": -24.0,
+  "v": "81767d1d16"
+ },
+ "surf-beach": {
+  "src": "assets/audio/surf-beach.m4a",
+  "kind": "point",
+  "loop": 59.0,
+  "start": 0.25,
+  "bytes": 444917,
+  "lufs": -24.0,
+  "v": "a0cff44f71"
+ },
+ "pebbles": {
+  "src": "assets/audio/pebbles.m4a",
+  "kind": "point",
+  "loop": 52.0,
+  "start": 0.25,
+  "bytes": 391665,
+  "lufs": -24.0,
+  "v": "785738ad79"
+ },
+ "lake-lap": {
+  "src": "assets/audio/lake-lap.m4a",
+  "kind": "point",
+  "loop": 55.0,
+  "start": 0.25,
+  "bytes": 416405,
+  "lufs": -24.1,
+  "v": "7672aa746d"
+ },
+ "waterfall": {
+  "src": "assets/audio/waterfall.m4a",
+  "kind": "point",
+  "loop": 45.0,
+  "start": 0.25,
+  "bytes": 337656,
+  "lufs": -24.0,
+  "v": "99d6c773c1"
+ },
+ "stream": {
+  "src": "assets/audio/stream.m4a",
+  "kind": "point",
+  "loop": 48.0,
+  "start": 0.25,
+  "bytes": 357987,
+  "lufs": -24.0,
+  "v": "077da75ef8"
+ },
+ "leaves": {
+  "src": "assets/audio/leaves.m4a",
+  "kind": "point",
+  "loop": 53.0,
+  "start": 0.25,
+  "bytes": 402409,
+  "lufs": -24.0,
+  "v": "a9c133050c"
+ },
+ "campfire": {
+  "src": "assets/audio/campfire.m4a",
+  "kind": "point",
+  "loop": 59.0,
+  "start": 0.25,
+  "bytes": 473218,
+  "lufs": -27.5,
+  "v": "093e9d9feb"
+ },
+ "traffic-far": {
+  "src": "assets/audio/traffic-far.m4a",
+  "kind": "point",
+  "loop": 57.0,
+  "start": 0.25,
+  "bytes": 336536,
+  "lufs": -24.0,
+  "v": "8df2827234"
+ },
+ "mooring": {
+  "src": "assets/audio/mooring.m4a",
+  "kind": "point",
+  "loop": 51.0,
+  "start": 0.25,
+  "bytes": 381443,
+  "lufs": -24.7,
+  "v": "f217cdaf1d"
+ },
+ "bell-otagi": {
+  "src": "assets/audio/bell-otagi.m4a",
+  "kind": "shot",
+  "dur": 12.6,
+  "bytes": 75983,
+  "lufs": -17.3,
+  "v": "6b0846511c"
+ },
+ "ship-horn": {
+  "src": "assets/audio/ship-horn.m4a",
+  "kind": "shot",
+  "dur": 10.3,
+  "bytes": 61774,
+  "lufs": -18.4,
+  "v": "dabbfb27a0"
+ },
+ "bund-clock": {
+  "src": "assets/audio/bund-clock.m4a",
+  "kind": "shot",
+  "dur": 16.5,
+  "bytes": 103988,
+  "lufs": -20.6,
+  "v": "80866fdd3a"
+ },
+ "thunder": {
+  "src": "assets/audio/thunder.m4a",
+  "kind": "shot",
+  "dur": 25.8,
+  "bytes": 151656,
+  "lufs": -27.7,
+  "v": "aaa14e20d9"
+ },
+ "icefall": {
+  "src": "assets/audio/icefall.m4a",
+  "kind": "shot",
+  "dur": 18.0,
+  "bytes": 133019,
+  "lufs": -37.0,
+  "v": "f7dbf08628"
+ },
+ "lake-ice": {
+  "src": "assets/audio/lake-ice.m4a",
+  "kind": "shot",
+  "dur": 6.3,
+  "bytes": 34316,
+  "lufs": -30.2,
+  "v": "cd5f494462"
+ },
+ "robin": {
+  "src": "assets/audio/robin.m4a",
+  "kind": "shot",
+  "dur": 2.9,
+  "bytes": 22837,
+  "lufs": -19.9,
+  "v": "e665673b80"
+ },
+ "azure-magpie": {
+  "src": "assets/audio/azure-magpie.m4a",
+  "kind": "shot",
+  "dur": 3.0,
+  "bytes": 24356,
+  "lufs": -19.4,
+  "v": "457c7489bc"
+ },
+ "apapane": {
+  "src": "assets/audio/apapane.m4a",
+  "kind": "shot",
+  "dur": 3.25,
+  "bytes": 27304,
+  "lufs": -17.7,
+  "v": "7debc818d7"
+ },
+ "neddicky": {
+  "src": "assets/audio/neddicky.m4a",
+  "kind": "shot",
+  "dur": 2.75,
+  "bytes": 21521,
+  "lufs": -17.2,
+  "v": "2e8d3ce81f"
+ },
+ "pied-starling": {
+  "src": "assets/audio/pied-starling.m4a",
+  "kind": "shot",
+  "dur": 1.2,
+  "bytes": 12135,
+  "lufs": -24.1,
+  "v": "5a42ca3e15"
+ },
+ "barking-gecko": {
+  "src": "assets/audio/barking-gecko.m4a",
+  "kind": "shot",
+  "dur": 6.0,
+  "bytes": 44632,
+  "lufs": -28.9,
+  "v": "53bea2ca21"
+ }
+}

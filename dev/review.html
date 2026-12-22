@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><base href="/"><title>review</title><link rel="icon" href="data:,">
+<style>html,body{margin:0;height:100%;background:#000}#p{position:fixed;inset:0}</style>
+<div id="p"></div>
+<script type="module">
+import { createPano } from '/src/pano.js';
+const places = await fetch('/data/places.json').then(r => r.json());
+const pano = createPano(document.getElementById('p'));
+window.pano = pano; window.places = places;
+window.go = async (id, view) => { const p = places.find(x => x.id === id); await pano.open(p, { intro: 'fade', speed: 'short', view }); pano.skip?.(); return true; };
+window.ready = true;
+</script>

@@ -1,0 +1,50 @@
+{
+ "notes": "Soul: the ocean arriving. Moving: long swell, foam, low cloud. Still on purpose: rocks and scrub near you.",
+ "wind": {
+  "dir": 300,
+  "speed": 0.5
+ },
+ "sun": {
+  "yaw": 225,
+  "pitch": 23,
+  "strength": 0.6,
+  "hold": 5
+ },
+ "clouds": {
+  "speed": 0.5,
+  "evolve": 0.6
+ },
+ "water": {
+  "height": 60,
+  "chop": 0.3,
+  "swell": 0.35,
+  "scale": 3,
+  "calm": 0.1,
+  "carry": 0.8,
+  "lap": 0.3,
+  "mirror": 0.05
+ },
+ "shade": {
+  "strength": 0.25,
+  "scale": 4,
+  "speed": 0.8
+ },
+ "foliage": {
+  "sway": 0.45
+ },
+ "still": [
+  {
+   "path": [
+    [
+     76.5,
+     -13.7
+    ],
+    [
+     80.5,
+     -13.4
+    ]
+   ],
+   "width": 2.2
+  }
+ ]
+}

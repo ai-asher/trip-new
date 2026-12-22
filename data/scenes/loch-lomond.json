@@ -1,0 +1,10 @@
+{
+ "notes": "Soul: dark water licking the stones under a sky that keeps opening and closing. Moving: ripples, cloud, a few leaves on the near trees, one or two falling. Still on purpose: hills, rocks, the bed of the shallows.",
+ "wind": { "dir": 280, "speed": 0.35, "gust": 0.5 },
+ "sun": { "yaw": 225, "pitch": 14, "strength": 0.2 },
+ "clouds": { "speed": 0.4, "evolve": 0.45 },
+ "shade": { "strength": 0.2, "scale": 2.5, "speed": 0.6 },
+ "water": { "height": 1.8, "chop": 0.24, "swell": 0.05, "calm": 0.3, "patches": 0.7, "lap": 0.35 },
+ "foliage": { "sway": 0.4, "flutter": 0.45 },
+ "particles": [ { "kind": "leaves", "count": 5, "speed": 0.8, "range": 7, "at": [ { "path": [[60, 25], [75, 22]], "width": 20 }, { "path": [[280, 22], [310, 28]], "width": 20 } ] } ]
+}

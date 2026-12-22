@@ -1,0 +1,22 @@
+{
+ "notes": "Soul: mountains standing on their own reflection. The water only breathes; the overcast slides very slowly. Still on purpose: everything on land.",
+ "eye": 60,
+ "wind": {
+  "dir": 60,
+  "speed": 0.15
+ },
+ "clouds": {
+  "speed": 0.2,
+  "evolve": 0.35
+ },
+ "water": {
+  "height": 45,
+  "chop": 0.1,
+  "swell": 0.05,
+  "scale": 2,
+  "speed": 0.7,
+  "calm": 0.5,
+  "patches": 0.6,
+  "reflect": 0.6
+ }
+}

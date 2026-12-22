@@ -1,0 +1,105 @@
+{
+ "notes": "Soul: city light. Moving: LED facades, beacons, the river, slow cloud, a stir in the trees. Still on purpose: the crowd on the promenade; animating people is out of bounds. The night sky stays still on purpose: it is even haze, and the moon, flags and masts in it must not travel.",
+ "wind": {
+  "dir": 250,
+  "speed": 0.3
+ },
+ "lights": {
+  "shimmer": 0.35,
+  "drift": 0.25,
+  "facades": [
+   {
+    "path": [
+     [
+      211.6,
+      13
+     ],
+     [
+      210,
+      -11
+     ]
+    ],
+    "width": 24,
+    "hue": 0.55,
+    "period": 22
+   },
+   {
+    "path": [
+     [
+      238,
+      13
+     ]
+    ],
+    "width": 16,
+    "hue": 0.4,
+    "period": 31
+   },
+   {
+    "path": [
+     [
+      158,
+      8
+     ],
+     [
+      152,
+      -14
+     ]
+    ],
+    "width": 12,
+    "hue": 0.25,
+    "period": 17
+   },
+   {
+    "path": [
+     [
+      247,
+      5.5
+     ],
+     [
+      240,
+      -11
+     ]
+    ],
+    "width": 12,
+    "hue": 0.2,
+    "period": 13
+   }
+  ],
+  "beacons": [
+   {
+    "path": [
+     [
+      211.6,
+      26.3
+     ]
+    ],
+    "size": 0.3,
+    "period": 2.6
+   },
+   {
+    "path": [
+     [
+      238,
+      20.5
+     ]
+    ],
+    "size": 0.25,
+    "period": 3.1
+   }
+  ]
+ },
+ "foliage": {
+  "sway": 0.25,
+  "flutter": 0.25
+ },
+ "water": {
+  "height": 9,
+  "chop": 0.6,
+  "swell": 0.4,
+  "scale": 5,
+  "calm": 0.1,
+  "patches": 0.9,
+  "reflect": 1.2,
+  "speed": 0.8
+ }
+}

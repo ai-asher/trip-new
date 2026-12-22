@@ -1,0 +1,65 @@
+{
+ "notes": "Soul: floating over a reef. Sunlight nets the bed, the surface shifts above, the body sways. Still on purpose: fish and corals.",
+ "wind": {
+  "dir": 60,
+  "speed": 0.2
+ },
+ "sun": {
+  "yaw": 352,
+  "pitch": 47,
+  "strength": 1
+ },
+ "camera": {
+  "sway": 0.7,
+  "period": 8
+ },
+ "caustics": {
+  "strength": 0.65,
+  "scale": 0.6,
+  "reach": 7
+ },
+ "surface": {
+  "strength": 0.8
+ },
+ "shafts": {
+  "strength": 0.5,
+  "reach": 75,
+  "color": "#d8f4ff"
+ },
+ "particles": [
+  {
+   "kind": "plankton",
+   "count": 320,
+   "range": 4,
+   "opacity": 0.6,
+   "size": 1.2
+  },
+  {
+   "kind": "bubbles",
+   "count": 14,
+   "at": [
+    {
+     "path": [
+      [
+       300,
+       -30
+      ]
+     ],
+     "width": 2
+    },
+    {
+     "path": [
+      [
+       208,
+       -24
+      ]
+     ],
+     "width": 2
+    }
+   ],
+   "size": 0.5,
+   "opacity": 0.7
+  }
+ ],
+ "eye": 1.1
+}

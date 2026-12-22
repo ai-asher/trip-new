@@ -1,0 +1,41 @@
+{
+ "id": "rhone-fog",
+ "size": [
+  2048,
+  1024
+ ],
+ "aux_b": "none",
+ "coverage": {
+  "water": 0.1286,
+  "sky": 0.4434,
+  "vegetation": 0.0022,
+  "emissive": 0.0,
+  "b": 0.0
+ },
+ "empty": [
+  "emissive",
+  "b"
+ ],
+ "depth": {
+  "encoding": "R/255 = sqrt(near/distance); 0 = sky/infinite",
+  "gamma": 0.5,
+  "nadirOverNear": 1.049,
+  "note": "relative scale; distance is radial from the camera"
+ },
+ "warnings": [
+  "sky evidence below pitch -30 suppressed (5.1% of image)"
+ ],
+ "overrides": [],
+ "source": {
+  "file": "assets/pano/rhone-fog.8k.webp",
+  "sha256": "3c1f226bc3d3da35d725a026a5514bda6896b133fd3545127fa466ea16944420"
+ },
+ "models": {
+  "m2f-ade": "facebook/mask2former-swin-large-ade-semantic@aa25c92404a4",
+  "m2f-coco": "facebook/mask2former-swin-large-coco-panoptic@85b535928a78",
+  "eomt-ade": "tue-mps/eomt-dinov3-ade-semantic-large-512@1d1f172700ab",
+  "depth": "haodongli/DA-2@0d55ccb5e46b"
+ },
+ "pipeline": "1.1",
+ "stamp": "50319d809e18dc3e"
+}

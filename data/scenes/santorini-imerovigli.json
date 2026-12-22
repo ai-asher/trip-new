@@ -1,0 +1,27 @@
+{
+ "notes": "Soul: white town on the edge, blue deep below. Moving: breezes on the sea, small clouds. Still on purpose: every building, the cliff, the slopes (seen from the air; their plants are too far to move).",
+ "eye": 80,
+ "wind": {
+  "dir": 160,
+  "speed": 0.35
+ },
+ "sun": {
+  "yaw": 322,
+  "pitch": 50,
+  "strength": 0.5
+ },
+ "clouds": {
+  "speed": 0.3,
+  "evolve": 0.45
+ },
+ "water": {
+  "height": 200,
+  "chop": 0.25,
+  "swell": 0.25,
+  "scale": 4,
+  "mirror": 0.2,
+  "patches": 0.7,
+  "reflect": 0.5,
+  "glitter": 0.4
+ }
+}
