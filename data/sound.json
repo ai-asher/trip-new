@@ -13,16 +13,16 @@
    "kind": "bed",
    "loop": 48.0,
    "start": 0.25,
-   "bytes": 669120,
+   "bytes": 622700,
    "head": {
     "src": "assets/audio/wind-ridge.head.m4a",
     "loop": 9.0,
     "start": 0.25,
-    "bytes": 74957,
-    "v": "93b061ddbf"
+    "bytes": 64562,
+    "v": "f25a13dbaa"
    },
    "lufs": -24.0,
-   "v": "bb5150b7ea",
+   "v": "72d7087541",
    "from": [
     "65130_75224"
    ]
@@ -430,16 +430,16 @@
    "kind": "bed",
    "loop": 36.0,
    "start": 0.25,
-   "bytes": 508920,
+   "bytes": 466193,
    "head": {
     "src": "assets/audio/wind-snow.head.m4a",
     "loop": 9.0,
     "start": 0.25,
-    "bytes": 72571,
-    "v": "44df95f58e"
+    "bytes": 64215,
+    "v": "41a350eba5"
    },
    "lufs": -24.0,
-   "v": "1663c7e65c",
+   "v": "9c4d2a7e14",
    "from": [
     "abiskowind"
    ]
@@ -771,7 +771,7 @@
     "real": "Crowd, far traffic and the Customs House clock were recorded on the Bund itself.",
     "generic": "River lapping (a Belgian lake) and the ship horn (Valparaiso harbour)."
    },
-   "level": -4.0
+   "level": -4.1
   },
   "hulun-lake": {
    "target": -27,
@@ -881,7 +881,7 @@
    "note": {
     "generic": "Mountain wind (Norway), valley road and river stand-ins."
    },
-   "level": -6.2
+   "level": -6.1
   },
   "skazka-canyon": {
    "target": -29,
@@ -962,7 +962,7 @@
    "note": {
     "generic": "Summit wind (Norway), falling ice (Iceland)."
    },
-   "level": -3.0
+   "level": -3.4
   },
   "otemma-glacier": {
    "target": -28,
@@ -1010,7 +1010,7 @@
    "note": {
     "generic": "Wind (Norway), meltwater (Austria), falling ice (Iceland)."
    },
-   "level": -1.9
+   "level": -2.1
   },
   "fiamma-bregaglia": {
    "target": -29,
@@ -1034,7 +1034,7 @@
    "note": {
     "generic": "Ridge wind (Norway); distant falling water from the reservoir side is an assumption."
    },
-   "level": -5.1
+   "level": -5.7
   },
   "obersee-glarus": {
    "target": -31,
@@ -1101,7 +1101,7 @@
     "real": "Gondolas bobbing on the waves, recorded at San Marco.",
     "generic": "Extra rope and hull creaks (Alicante), close lapping (Belgium)."
    },
-   "level": -5.6
+   "level": -5.5
   },
   "paris-bir-hakeim": {
    "target": -27,
@@ -1268,7 +1268,7 @@
     "real": "The bed is the sea at Stavros on Tinos, about 60 km away.",
     "generic": "Pebble waves (Crete), beach (Tuscany), leaves (Cyprus)."
    },
-   "level": -5.5
+   "level": -5.3
   },
   "poetto-cagliari": {
    "target": -28,
@@ -1357,7 +1357,7 @@
     "real": "Neddicky (a fynbos warbler) recorded at Hout Bay, below the mountain.",
     "generic": "Wind (Norway)."
    },
-   "level": -4.2
+   "level": -4.5
   },
   "goegap-night": {
    "target": -32,
@@ -1442,7 +1442,7 @@
    "note": {
     "generic": "Pacific swell heard from a cliff, and waves on rocks, both near Valdivia, Chile."
    },
-   "level": -3.7
+   "level": -3.9
   },
   "barranca-huentitan": {
    "target": -28,
@@ -1549,7 +1549,7 @@
    "note": {
     "generic": "Summit wind (Norway), falling ice (Iceland)."
    },
-   "level": -5.1
+   "level": -4.3
   },
   "heron-island": {
    "target": -28,
@@ -1564,7 +1564,7 @@
    "note": {
     "generic": "Snapping shrimp (South Africa) and underwater swell (Madeira): the same kinds of sound as this reef, from other seas."
    },
-   "level": -2.0
+   "level": -2.1
   },
   "lady-elliot-island": {
    "target": -27,
@@ -1589,7 +1589,7 @@
    "note": {
     "generic": "Snapping shrimp (South Africa), swell (Madeira), ripples at the surface (Belgium)."
    },
-   "level": -3.0
+   "level": -3.1
   },
   "taurus-littrow": {
    "silent": true,
@@ -1609,7 +1609,7 @@
    "note": {
     "generic": "Wind driving snow in the polar night, recorded at Abisko, 68 degrees north. Its bearing (from the open plain, away from the station) is an assumption."
    },
-   "level": -10.9
+   "level": -10.8
   },
   "machapuchare": {
    "target": -29,
@@ -1742,7 +1742,7 @@
    "note": {
     "generic": "Mountain wind (Norway) coming down the glacier, falling ice (Iceland) in the crevasse field and the seracs above it."
    },
-   "level": -5.8
+   "level": -5.5
   },
   "rhone-fog": {
    "target": -31,
@@ -1789,7 +1789,7 @@
    "note": {
     "generic": "High air (Norway), the motorway and the town under the fog (Shanghai), and a train heard from a hillside above the Elbe (Czech Republic)."
    },
-   "level": -4.5
+   "level": -4.3
   },
   "santorini-imerovigli": {
    "target": -28,
@@ -1821,7 +1821,7 @@
    "note": {
     "generic": "Grass wind (Wales) rising from the caldera, waves on the rocks far below (Chile)."
    },
-   "level": -5.9
+   "level": -5.8
   },
   "misty-pines": {
    "target": -32,
@@ -1854,7 +1854,7 @@
    "note": {
     "generic": "Conifer wind (Chile); drops falling from wet trees in a forest (Lithuania), placed under the two nearest crowns."
    },
-   "level": -9.9
+   "level": -9.8
   },
   "drakensberg-forest": {
    "target": -28,
@@ -1894,7 +1894,7 @@
    "note": {
     "generic": "Alpine stream (Austria) where the water runs in the picture, slow water between the stones (Belgium), wind in the crowns (Chile)."
    },
-   "level": -7.1
+   "level": -7.0
   },
   "maunakea": {
    "target": -30,
@@ -1908,7 +1908,7 @@
    "note": {
     "generic": "Summit wind (Norway). The sun sets at yaw 178, so the trade wind comes from behind the hero view."
    },
-   "level": -6.1
+   "level": -6.2
   }
  },
  "fallback": {
@@ -1922,7 +1922,7 @@
     "breath": 2
    },
    "note": {},
-   "level": -6.4
+   "level": -6.5
   },
   "city": {
    "target": -28,
@@ -1944,7 +1944,7 @@
     }
    ],
    "note": {},
-   "level": -3.6
+   "level": -3.7
   },
   "water": {
    "target": -28,
@@ -1990,7 +1990,7 @@
     "breath": 2
    },
    "note": {},
-   "level": -5.7
+   "level": -5.9
   },
   "night": {
    "target": -31,
@@ -2002,7 +2002,7 @@
     "breath": 1
    },
    "note": {},
-   "level": -8.0
+   "level": -7.9
   },
   "desert": {
    "target": -30,

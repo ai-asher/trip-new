@@ -4,16 +4,16 @@
   "kind": "bed",
   "loop": 48.0,
   "start": 0.25,
-  "bytes": 669120,
+  "bytes": 622700,
   "head": {
    "src": "assets/audio/wind-ridge.head.m4a",
    "loop": 9.0,
    "start": 0.25,
-   "bytes": 74957,
-   "v": "93b061ddbf"
+   "bytes": 64562,
+   "v": "f25a13dbaa"
   },
   "lufs": -24.0,
-  "v": "bb5150b7ea"
+  "v": "72d7087541"
  },
  "wind-pines": {
   "src": "assets/audio/wind-pines.m4a",
@@ -238,15 +238,6 @@
   "lufs": -24.0,
   "v": "a9c133050c"
  },
- "campfire": {
-  "src": "assets/audio/campfire.m4a",
-  "kind": "point",
-  "loop": 59.0,
-  "start": 0.25,
-  "bytes": 473218,
-  "lufs": -27.5,
-  "v": "093e9d9feb"
- },
  "traffic-far": {
   "src": "assets/audio/traffic-far.m4a",
   "kind": "point",
@@ -321,22 +312,6 @@
   "lufs": -19.9,
   "v": "e665673b80"
  },
- "azure-magpie": {
-  "src": "assets/audio/azure-magpie.m4a",
-  "kind": "shot",
-  "dur": 3.0,
-  "bytes": 24356,
-  "lufs": -19.4,
-  "v": "457c7489bc"
- },
- "apapane": {
-  "src": "assets/audio/apapane.m4a",
-  "kind": "shot",
-  "dur": 3.25,
-  "bytes": 27304,
-  "lufs": -17.7,
-  "v": "7debc818d7"
- },
  "neddicky": {
   "src": "assets/audio/neddicky.m4a",
   "kind": "shot",
@@ -345,14 +320,6 @@
   "lufs": -17.2,
   "v": "2e8d3ce81f"
  },
- "pied-starling": {
-  "src": "assets/audio/pied-starling.m4a",
-  "kind": "shot",
-  "dur": 1.2,
-  "bytes": 12135,
-  "lufs": -24.1,
-  "v": "5a42ca3e15"
- },
  "barking-gecko": {
   "src": "assets/audio/barking-gecko.m4a",
   "kind": "shot",
@@ -360,5 +327,46 @@
   "bytes": 44632,
   "lufs": -28.9,
   "v": "53bea2ca21"
+ },
+ "wind-snow": {
+  "src": "assets/audio/wind-snow.m4a",
+  "kind": "bed",
+  "loop": 36.0,
+  "start": 0.25,
+  "bytes": 466193,
+  "head": {
+   "src": "assets/audio/wind-snow.head.m4a",
+   "loop": 9.0,
+   "start": 0.25,
+   "bytes": 64215,
+   "v": "41a350eba5"
+  },
+  "lufs": -24.0,
+  "v": "9c4d2a7e14"
+ },
+ "drip": {
+  "src": "assets/audio/drip.m4a",
+  "kind": "point",
+  "loop": 51.0,
+  "start": 0.25,
+  "bytes": 387646,
+  "lufs": -31.2,
+  "v": "36b5cfba0e"
+ },
+ "gull": {
+  "src": "assets/audio/gull.m4a",
+  "kind": "shot",
+  "dur": 2.95,
+  "bytes": 23125,
+  "lufs": -22.3,
+  "v": "6a829f6e8e"
+ },
+ "train-valley": {
+  "src": "assets/audio/train-valley.m4a",
+  "kind": "shot",
+  "dur": 56.0,
+  "bytes": 319338,
+  "lufs": -21.5,
+  "v": "543e96bcb1"
  }
 }

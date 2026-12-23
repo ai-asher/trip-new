@@ -16,7 +16,7 @@ PAD = 0.5
 BED, POINT, SHOT = 'bed', 'point', 'shot'
 SPEC = {
   # ── beds (stereo) ──
-  'wind-ridge':   dict(src='65130_75224', a=4, b=56, kind=BED, hp=70, ride=.35),
+  'wind-ridge':   dict(src='65130_75224', a=4, b=56, kind=BED, hp=70, ride=.35, even=True),
   'wind-pines':   dict(src='58043_66544', a=62, b=126, kind=BED, hp=45, ride=.2),
   'wind-grass':   dict(src='36256_41588', a=62, b=126, kind=BED, hp=80, ride=.4, x=5),
   'wind-desert':  dict(src='44293_50371', a=58, b=123, kind=BED, hp=110, ride=.5),
@@ -27,6 +27,7 @@ SPEC = {
   'ocean-far':    dict(src='58047_66548', a=4, b=68, kind=BED, hp=45, ride=.2),
   'reef':         dict(src='38523_44034', src2='64069_73885', a=78, b=142, kind=BED, hp=350, lp2=170, ride=.3, deco=41.0, ceil=-8),
   'cathedral':    dict(src='30282_34852', a=52, b=118, kind=BED, hp=150, ride=.6),
+  'wind-snow':    dict(src='abiskowind', a=1.2, b=43.2, kind=BED, hp=150, ride=.9, x=6, ceil=-6, even=True),
   # ── positioned sources (mono) ──
   'surf-rocks':   dict(src='58002_66467', a=52, b=122, kind=POINT, hp=50, ride=.25),
   'surf-beach':   dict(src='63151_72659', a=40, b=102, kind=POINT, hp=55, ride=.1),
@@ -35,9 +36,9 @@ SPEC = {
   'waterfall':    dict(src='58662_67311', a=6, b=54, kind=POINT, hp=40, ride=.2),
   'stream':       dict(src='65016_75099', a=1, b=52, kind=POINT, hp=90, ride=.2),
   'leaves':       dict(src='64336_74242', a=6, b=62, kind=POINT, hp=170, ride=.3),
-  'campfire':     dict(src='47315_53762', a=6, b=68, kind=POINT, hp=420, ride=.2, ceil=-6),
   'traffic-far':  dict(src='20822_24168', a=170, b=230, kind=POINT, hp=60, lp=520, ride=.5),
   'mooring':      dict(src='53018_60587', a=118, b=172, kind=POINT, hp=110, ride=.7),
+  'drip':         dict(src='11780_13838', a=6, b=60, kind=POINT, hp=1100, ride=0, ceil=-6, dn=(61.0, 62.5)),
   # ── one-shots (mono) ──
   'bell-otagi':   dict(src='70093_81640', a=197.4, b=210, kind=SHOT, hp=180, lp=1100, fi=.02, fo=5),
   'ship-horn':    dict(src='72001_84085', a=8.3, b=18.6, kind=SHOT, hp=85, lp=3000, fi=.25, fo=1.6, dn=(36, 44)),
@@ -46,10 +47,9 @@ SPEC = {
   'icefall':      dict(src='58692_67344', a=58, b=76, kind=SHOT, hp=160, fi=1.5, fo=4, dn=(28, 48)),
   'lake-ice':     dict(src='31033_35675', a=158.2, b=164.5, kind=SHOT, hp=60, lp=6000, fi=.02, fo=2.5, dn=(182, 200)),
   'robin':        dict(src='robin', a=19.7, b=22.6, kind=SHOT, hp=2200, fi=.05, fo=.5, dn=(12, 18)),
-  'azure-magpie': dict(src='azmagpie', a=2.7, b=5.7, kind=SHOT, hp=1900, fi=.05, fo=.3, dn=(5.8, 7.6)),
-  'apapane':      dict(src='apapane', a=4.55, b=7.8, kind=SHOT, hp=1700, fi=.05, fo=.3, dn=(1.9, 4.2)),
   'neddicky':     dict(src='neddicky', a=.05, b=2.8, kind=SHOT, hp=2600, fi=.05, fo=.3, dn=(2.9, 3.3)),
-  'pied-starling':dict(src='starling', a=3.1, b=4.3, kind=SHOT, hp=1100, fi=.02, fo=.3, dn=(4.6, 6.6)),
+  'gull':         dict(src='gull_fuscus', a=9.75, b=12.7, kind=SHOT, hp=850, fi=.05, fo=.35, dn=(10.55, 11.75)),
+  'train-valley': dict(src='13907_16224', a=104, b=160, kind=SHOT, hp=90, lp=1400, fi=9, fo=12),
   'barking-gecko':dict(src='gecko2', a=5.9, b=11.9, kind=SHOT, hp=2500, lp=6500, fi=.2, fo=.6, dn=(12.2, 13.0)),
 }
 KBPS = {BED: 96000, POINT: 56000, SHOT: 56000}
@@ -61,6 +61,16 @@ def band(x, hp=None, lp=None, notch=()):
     if lp: x = sosfiltfilt(butter(2, lp, 'low', fs=SR, output='sos'), x, axis=0)
     for f in notch: x = sosfiltfilt(tf2sos(*iirnotch(f, 25, SR)), x, axis=0)
     return x
+
+def even(x):
+    """Give both channels the same long-term colour and level. One microphone in the wind is louder than the other,
+    and in headphones that reads as a lean to one side that no turn of the head removes."""
+    f, _, X = stft(x, SR, nperseg=4096, noverlap=3072, axis=0)          # (freq, channel, time)
+    m = 10 * np.log10((np.abs(X) ** 2).mean(-1) + 1e-20); o = np.log2(np.maximum(f, 20))
+    s = np.stack([[np.average(m[:, c], weights=np.exp(-((o - v) / .35) ** 2)) for v in o] for c in (0, 1)], 1)
+    g = 10 ** (np.clip(s.mean(1, keepdims=True) - s, -9, 9) / 20)
+    _, y = istft(X * g[:, :, None], SR, nperseg=4096, noverlap=3072, time_axis=-1, freq_axis=0)
+    return (y.T if y.shape[0] == 2 else y)[:len(x)]
 
 def ride(x, k, win=5.0):
     """Even out slow level drift (passing boats, gust swells) without touching anything faster than ~win."""
@@ -128,6 +138,7 @@ def main():
         if 'src2' in s:
             z = np.stack([load(src, s['src2'], 128, 128 + b - a).mean(1), load(src, s['src2'], 60, 60 + b - a).mean(1)], 1)
             z = band(z, 32, s['lp2']); x = x / x.std() + .9 * z / z.std()
+        if s.get('even'): x = even(x)
         x = ride(x, s.get('ride', 0))
         if k != BED: x = x.mean(1, keepdims=True) if 'dn' in s else x[:, :1] if s.get('left') else x.mean(1, keepdims=True)
         out = f'assets/audio/{name}.m4a'; e = dict(src=out, kind=k)

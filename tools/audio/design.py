@@ -14,18 +14,10 @@ def P(target, room, b, s=(), e=(), real='', generic=''): return dict(target=targ
 PLACES = {
  'shanghai-bund': P(-25, 'open', bed('bund', 222, 0, .5),
    [src('traffic-far', 35, 5, 60, 0, 60), src('lake-lap', 205, -25, 14, -9, 40)],
-   [shot('ship-horn', [130, 290], 0, 700, [100, 240], 8), shot('bund-clock', 332, 18, 180, [240, 540], 6)],
+   [shot('ship-horn', [130, 290], 0, 700, [100, 240], 10), shot('bund-clock', 332, 18, 180, [240, 540], 6)],
    'Crowd, far traffic and the Customs House clock were recorded on the Bund itself.', 'River lapping (a Belgian lake) and the ship horn (Valparaiso harbour).'),
- 'yellow-crane-tower': P(-28, 'open', bed('wind-pines', 177, -4, 2),
-   [src('traffic-far', 50, -45, 60, 0, 40), src('traffic-far', 300, -40, 80, -2, 40)],
-   [shot('ship-horn', 130, -8, 1600, [150, 320], 8)], '', 'High air (Chile), city traffic (Shanghai) and ship horn (Valparaiso): nothing here is from Wuhan.'),
  'hulun-lake': P(-27, 'open', bed('wind-grass', 220, -1), [src('lake-lap', 75, -30, 30, 1, 50), src('lake-lap', 320, -30, 40, 0, 40)],
    (), '', 'Dune-grass wind (Wales) and small lake waves (Belgium).'),
- 'xiequ-garden': P(-31, 'open', bed('wind-pines', 90, -5, 2), [src('leaves', 60, 25, 8, -3, 30)],
-   [shot('azure-magpie', [30, 110], [15, 35], 28, [28, 80], -4, vary=.03)],
-   'Azure-winged magpies recorded in Beijing Botanical Garden, about 10 km away.', 'Wind and leaves.'),
- 'mutianyu-watchtower': P(-29, 'stone', bed('wind-ridge', 218, -3, 2, lowpass=1500), [src('leaves', 218, 4, 5, 1, 10), src('leaves', 325, 4, 7, -2, 10)],
-   [shot('azure-magpie', [212, 224], 5, 45, [60, 150], -5, vary=.03)], 'Azure-winged magpie, recorded in Beijing.', 'Wind and leaves outside the window openings.'),
  'arashiyama': P(-28, 'valley', bed('wind-pines', 240, -5, 2), [src('stream', 163, -4, 40, 3, 30), src('lake-lap', 260, -15, 14, -4, 20)],
    [shot('bell-otagi', 253, 6, 450, [80, 200], 9)], 'The bell is from Otagi temple, about 2 km away; its bearing here is approximate.', 'Stream (Austria), lapping water (Belgium), wind.'),
  'medeu-almaty': P(-29, 'valley', bed('wind-ridge', 82), [src('traffic-far', 150, -45, 120, -2, 20), src('stream', 355, -45, 160, 1)],
@@ -33,13 +25,11 @@ PLACES = {
  'skazka-canyon': P(-29, 'open', bed('wind-desert', 10, 0, 1), [src('surf-beach', 10, -8, 900, 6, 50)],
    (), '', 'Desert wind (Morocco); a trace of shore towards Issyk-Kul (an Italian beach).'),
  'jeti-oguz': P(-28, 'valley', bed('wind-pines', 165, 0, 2), [src('stream', 165, -12, 180, 5, 20)], (), '', 'Conifer wind (Chile) and a valley stream (Austria).'),
- 'wadi-rum': P(-31, 'open', bed('wind-desert', 130, -9, 1), [src('campfire', 305, -8, 7, 0)],
-   (), 'Fire and cricket recorded in the Negev, about 50 km from Wadi Rum.', 'Desert wind (Morocco). No fire is visible in the photograph.'),
- 'zumsteinspitze': P(-27, 'open', bed('wind-ridge', 300, 0, 2.5), (), [shot('icefall', [280, 320], -45, 260, [70, 180], 8)], '', 'Summit wind (Norway), falling ice (Iceland).'),
- 'otemma-glacier': P(-28, 'valley', bed('wind-ridge', 200, -4, 2), [src('stream', 200, -30, 35, 1, 40), src('waterfall', 330, -5, 500, 5)],
-   [shot('icefall', [320, 340], 5, 300, [90, 220], 8)], '', 'Wind (Norway), meltwater (Austria), falling ice (Iceland).'),
+ 'zumsteinspitze': P(-27, 'open', bed('wind-ridge', 300, 0, 2.5), (), [shot('icefall', [265, 320], [-20, -8], 260, [70, 180], 8)], '', 'Summit wind (Norway), falling ice (Iceland).'),
+ 'otemma-glacier': P(-28, 'valley', bed('wind-ridge', 200, -4, 2), [src('stream', 200, -28, 220, 6, 40), src('waterfall', 330, -5, 500, 5)],
+   [shot('icefall', [320, 340], 5, 300, [90, 220], 12)], '', 'Wind (Norway), meltwater (Austria), falling ice (Iceland).'),
  'fiamma-bregaglia': P(-29, 'valley', bed('wind-ridge', 250, 0, 2.5), [src('waterfall', 250, -25, 700, 6, 20)], (), '', 'Ridge wind (Norway); distant falling water from the reservoir side is an assumption.'),
- 'obersee-glarus': P(-31, 'valley', bed('wind-pines', 45, 0, 2), (), [shot('lake-ice', [140, 290], [-10, -3], 90, [35, 110], 3, vary=.06)], '', 'Conifer wind (Chile), forming lake ice (Korea).'),
+ 'obersee-glarus': P(-31, 'valley', bed('wind-pines', 45, 0, 2), (), [shot('lake-ice', [140, 290], [-10, -3], 90, [35, 110], 12, vary=.06)], '', 'Conifer wind (Chile), forming lake ice (Korea).'),
  'venice-molo': P(-26, 'open', bed('lagoon', 250, 0, .5), [src('mooring', 262, -18, 6, -4, 30), src('lake-lap', 215, -25, 12, -6, 40)],
    (), 'Gondolas bobbing on the waves, recorded at San Marco.', 'Extra rope and hull creaks (Alicante), close lapping (Belgium).'),
  'paris-bir-hakeim': P(-27, 'open', bed('seine', 105, 0, .5), [src('traffic-far', 250, 8, 40, -3, 50), src('lake-lap', 105, -35, 12, -6, 40)],
@@ -52,26 +42,33 @@ PLACES = {
  'poetto-cagliari': P(-28, 'open', bed('ocean-far', 110, -2, 1), [src('surf-beach', 190, -40, 60, 2, 30), src('surf-beach', 30, -40, 70, 1, 30), src('traffic-far', 270, -30, 200, -2, 40)],
    (), '', 'Sea from above (Chile), beach (Tuscany), traffic (Shanghai).'),
  'laon-cathedral': P(-30, 'cathedral', bed('cathedral', 0, 0, .3), (), (), '', 'The room tone is Reims cathedral, a sister building about 45 km away. Distant visitors can be heard.'),
- 'table-mountain': P(-28, 'open', bed('wind-ridge', 290, 0, 2.5), (), [shot('neddicky', [70, 190], [-12, 0], 26, [22, 70], -6, vary=.02)], 'Neddicky (a fynbos warbler) recorded at Hout Bay, below the mountain.', 'Wind (Norway).'),
+ 'table-mountain': P(-28, 'open', bed('wind-ridge', 290, 0, 2.5), (), [shot('neddicky', [70, 190], [-12, 0], 26, [22, 70], -11, vary=.02)], 'Neddicky (a fynbos warbler) recorded at Hout Bay, below the mountain.', 'Wind (Norway).'),
  'goegap-night': P(-32, 'open', bed('wind-desert', 165, -4, 1), (), [shot('barking-gecko', [0, 360], [-6, 0], 40, [14, 45], 0, vary=.05), shot('barking-gecko', [0, 360], [-4, 0], 120, [20, 60], 3, vary=.05)],
    'Barking geckos (Ptenopus garrulus), recorded at Sesriem in Namibia, several hundred km north; the species lives here too.', 'Desert wind (Morocco).'),
  'cape-of-good-hope': P(-24, 'open', bed('ocean-far', 70, 0, 1), [src('surf-rocks', 90, -28, 45, 3, 60), src('surf-rocks', 325, -15, 140, 2, 40)], (), '', 'Pacific swell heard from a cliff, and waves on rocks, both near Valdivia, Chile.'),
- 'thomas-tucker-wreck': P(-24, 'open', bed('ocean-far', 75, -5, 1), [src('surf-rocks', 60, -8, 28, 2, 50), src('surf-beach', 130, -8, 35, 2, 30)], (), '', 'Waves on rocks (Chile) and beach (Tuscany).'),
- 'golden-gate-highlands': P(-29, 'valley', bed('wind-grass', 235, 0, 2), (), [shot('pied-starling', [170, 300], [-6, 6], 40, [15, 50], -4, vary=.03)], 'Pied starling recorded at Qwa-Qwa, the neighbouring reserve.', 'Grass wind (Wales).'),
- 'sterkfontein-dam': P(-29, 'open', bed('wind-grass', 30, 0, 2), [src('lake-lap', 245, -10, 90, 4, 50)], [shot('pied-starling', [20, 140], [-3, 6], 50, [25, 80], -5, vary=.03)],
-   'Pied starling recorded at Qwa-Qwa, nearby.', 'Grass wind (Wales), lake waves (Belgium).'),
- 'maunakea': P(-30, 'open', bed('wind-ridge', 165, 0, 2.5), (), (), '', 'Summit wind (Norway).'),
- 'awaawaloa': P(-28, 'valley', bed('wind-grass', 140, 0, 2.5), [src('leaves', 140, -15, 14, -3, 40)], [shot('apapane', [90, 210], [-20, -4], 40, [22, 70], -6, vary=.02)],
-   'Apapane (a Hawaiian honeycreeper) recorded on O\'ahu.', 'Grass wind (Wales), leaves (Cyprus).'),
- 'barranca-huentitan': P(-28, 'valley', bed('wind-pines', 95, -1, 2), [src('stream', 115, -45, 420, 5, 20), src('traffic-far', 220, 0, 200, -2, 50)],
-   [shot('thunder', [10, 60], 8, 900, [60, 160], 8), shot('thunder', [280, 320], 8, 1400, [90, 240], 8)], 'Thunder recorded in Aguascalientes, about 180 km away.', 'Wind, river and city stand-ins.'),
- 'kitt-peak': P(-31, 'open', bed('wind-pines', 308, 0, 2.5), (), (), '', 'Mountain wind through trees (Chile).'),
- 'rubin-observatory': P(-31, 'open', bed('wind-desert', 60, 0, 1.5), (), (), '', 'Desert wind (Morocco).'),
- 'paranal': P(-30, 'open', bed('wind-desert', 300, 0, 1.5), (), (), '', 'Desert wind (Morocco).'),
- 'volcan-yates': P(-28, 'valley', bed('wind-ridge', 90, 0, 2.5), (), [shot('icefall', [0, 20], -30, 300, [60, 160], 8), shot('icefall', [200, 220], -30, 350, [90, 220], 8)], '', 'Summit wind (Norway), falling ice (Iceland).'),
- 'alcantara': P(-29, 'open', bed('wind-pines', 270, -3, 2), [src('leaves', 100, 25, 18, -1, 30), src('surf-beach', 270, -3, 700, 5, 40)], (), '', 'Palm leaves (Cyprus) and a distant shore (Tuscany).'),
+ 'barranca-huentitan': P(-28, 'valley', bed('wind-pines', 95, -1, 2), [src('stream', 90, -22, 420, 5, 40), src('traffic-far', 220, 0, 200, -2, 50)],
+   [shot('thunder', [10, 60], 8, 900, [60, 160], 17), shot('thunder', [280, 320], 8, 1400, [90, 240], 17)], 'Thunder recorded in Aguascalientes, about 180 km away.', 'Wind, river and city stand-ins.'),
+ 'volcan-yates': P(-28, 'valley', bed('wind-ridge', 90, 0, 2.5), (), [shot('icefall', [0, 20], -30, 300, [60, 160], 11), shot('icefall', [200, 220], -30, 350, [90, 220], 11)], '', 'Summit wind (Norway), falling ice (Iceland).'),
  'heron-island': P(-28, 'water', bed('reef', 205, 0, .5, rear=-2), (), (), '', 'Snapping shrimp (South Africa) and underwater swell (Madeira): the same kinds of sound as this reef, from other seas.'),
- 'lady-elliot-island': P(-27, 'water', bed('reef', 285, -1, .5, rear=-2), [src('lake-lap', 230, 45, 3, -5, 70)], (), '', 'Snapping shrimp (South Africa), swell (Madeira), ripples at the surface (Belgium).'),
+ 'lady-elliot-island': P(-27, 'water', bed('reef', 285, -1, .5, rear=-2), [src('lake-lap', 230, 3, 3, -5, 70)], (), '', 'Snapping shrimp (South Africa), swell (Madeira), ripples at the surface (Belgium).'),
+ # The Moon has no air. `silent` is a design, not a gap: nothing is fetched and nothing sounds.
+ 'taurus-littrow': dict(silent=True, generic='No air, no sound. The silence is deliberate.'),
+ 'south-pole': P(-32, 'open', bed('wind-snow', 20, 0, 2), (), (), '', 'Wind driving snow in the polar night, recorded at Abisko, 68 degrees north. Its bearing (from the open plain, away from the station) is an assumption.'),
+ 'machapuchare': P(-29, 'open', bed('wind-grass', 225, 0, 2.5), (), (), '', 'Wind in dune grass (Wales), coming up from the valley side. The mule bell of the story is not heard: there is no honest recording of one.'),
+ 'lofoten-hamnoy': P(-30, 'valley', bed('ocean-far', 0, -9, 1, lowpass=2200), [src('lake-lap', 238, -25, 60, 2, 30), src('lake-lap', 350, -15, 100, 2, 50)],
+   [shot('gull', [285, 390], [-6, 12], 130, [28, 90], 2, vary=.03), shot('gull', [215, 265], [-14, 4], 260, [60, 170], 3, vary=.04)],
+   'Lesser black-backed gull recorded in Bergen; the species breeds along this whole coast.', 'Open sea beyond the road (Chile), water on the skerry and the near shore (Belgium).'),
+ 'grenzgletscher': P(-29, 'valley', bed('wind-ridge', 165, 0, 2.5), (), [shot('icefall', [140, 240], [-45, -20], 220, [55, 150], 11), shot('icefall', [175, 205], 3, 1200, [120, 300], 18)],
+   '', 'Mountain wind (Norway) coming down the glacier, falling ice (Iceland) in the crevasse field and the seracs above it.'),
+ 'rhone-fog': P(-31, 'valley', bed('wind-ridge', 104, -4, 1.5, lowpass=2500), [src('traffic-far', 243, -30, 500, 5, 40), src('traffic-far', 345, -45, 420, 2, 30)],
+   [shot('train-valley', 225, -25, 900, [70, 200], 11, lowpass=700)], '', 'High air (Norway), the motorway and the town under the fog (Shanghai), and a train heard from a hillside above the Elbe (Czech Republic).'),
+ 'santorini-imerovigli': P(-28, 'open', bed('wind-grass', 330, 0, 2.5), [src('surf-rocks', 20, -43, 260, 6, 40), src('surf-rocks', 325, -40, 240, 6, 40)],
+   (), '', 'Grass wind (Wales) rising from the caldera, waves on the rocks far below (Chile).'),
+ 'misty-pines': P(-32, 'open', bed('wind-pines', 185, -2, 1.5, lowpass=3500), [src('drip', 165, 5, 6, 4, 0), src('drip', 272, 5, 9, 2, 20)],
+   (), '', 'Conifer wind (Chile); drops falling from wet trees in a forest (Lithuania), placed under the two nearest crowns.'),
+ 'drakensberg-forest': P(-28, 'open', bed('wind-pines', 200, -7, 1.5), [src('stream', 40, -35, 4, 0, 25), src('stream', 222, -5, 12, 0, 0), src('lake-lap', 160, -42, 4, -8, 20)],
+   (), '', 'Alpine stream (Austria) where the water runs in the picture, slow water between the stones (Belgium), wind in the crowns (Chile).'),
+ 'maunakea': P(-30, 'open', bed('wind-ridge', 350, 0, 2.5), (), (), '', 'Summit wind (Norway). The sun sets at yaw 178, so the trade wind comes from behind the hero view.'),
 }
 FALLBACK = {   # for a place that has no design yet, chosen by its `ambience`
  'wind': P(-28, 'open', bed('wind-pines', 0, 0, 2)), 'city': P(-28, 'open', bed('wind-pines', 0, -4, 2), [src('traffic-far', 0, -10, 60, 0, 60)]),
@@ -107,6 +104,7 @@ for n, e in lib.items():
     e['from'] = ks
 
 def finish(k, d):
+    if d.get('silent'): return dict(silent=True, note=dict(generic=d['generic']))
     d = dict(d); used = [d['bed']['file']] + [s['file'] for s in d['sources']] + [s['file'] for s in d['shots']]
     for u in used: assert u in lib, u
     d['note'] = {a: d.pop(a) for a in ('real', 'generic') if d[a]} if k in PLACES else {}
@@ -114,7 +112,7 @@ def finish(k, d):
     d['level'] = round(levels.get(k, 0), 1); return {a: v for a, v in d.items() if v not in ([], ())}
 places = json.load(open(f'{root}/data/places.json')); ids = {p['id'] for p in places}
 print('no design:', ids - set(PLACES), ' design without place:', set(PLACES) - ids)
-used = {s['file'] for d in [*PLACES.values(), *FALLBACK.values()] for s in [d['bed'], *d['sources'], *d['shots']]}
+used = {s['file'] for d in [*PLACES.values(), *FALLBACK.values()] if not d.get('silent') for s in [d['bed'], *d['sources'], *d['shots']]}
 print('unused files:', set(lib) - used)
 out = dict(units=dict(yaw='degrees from the left edge of the panorama, as place.pano.yaw', gain='dB', distance='metres', every='seconds between events', level='dB, whole place', target='LUFS'),
   library=lib, sources=sources, places={k: finish(k, d) for k, d in PLACES.items()}, fallback={k: finish('~' + k, d) for k, d in FALLBACK.items()})
@@ -126,5 +124,5 @@ rows = ['## Sound', '', 'Field recordings, shortened, filtered, levelled and mad
 for k, s in sources.items():
     files = ', '.join(f'`{n}`' for n, e in lib.items() if k in e['from']); esc = lambda t: t.replace('|', '\\|')
     rows.append(f"| {files} | {esc(s['title'])} | {esc(s['author'])} | [{s['license']}]({s['licenseUrl']}) | {s['source']} |")
-c = open(f'{root}/CREDITS.md').read(); c = re.sub(r'\n*## Sound\n.*?(?=\n## |\Z)', '', c, flags=re.S).rstrip() + '\n\n' + '\n'.join(rows) + '\n'
+c = open(f'{root}/CREDITS.md').read(); block = '\n'.join(rows) + '\n'; c, n = re.subn(r'## Sound\n.*?(?=\n## |\Z)', lambda _: block, c, flags=re.S); assert n == 1
 open(f'{root}/CREDITS.md', 'w').write(c); print('\n'.join(rows[4:]))

@@ -10,7 +10,7 @@ mkdirSync(out, { recursive: true });
 const TYPE = { '.js': 'text/javascript', '.json': 'application/json', '.m4a': 'audio/mp4', '.html': 'text/html' };
 const server = http.createServer((q, r) => {
   const path = normalize(decodeURIComponent(new URL(q.url, 'http://x').pathname));
-  if (q.method === 'POST') { const b = []; q.on('data', (d) => b.push(d)).on('end', () => { writeFileSync(join(out, path.replace(/[^\w.~-]/g, '_')), Buffer.concat(b)); r.end('ok'); }); return; }
+  if (q.method === 'POST') { const b = []; q.on('data', (d) => b.push(d)).on('end', () => { writeFileSync(join(out, path.slice(1).replace(/[^\w.~-]/g, '_')), Buffer.concat(b)); r.end('ok'); }); return; }
   if (path === '/blank') { r.setHeader('content-type', 'text/html'); return r.end('<!doctype html>'); }
   const f = join(ROOT, path); if (!existsSync(f) || !statSync(f).isFile()) { r.statusCode = 404; return r.end(); }
   r.setHeader('content-type', TYPE[extname(f)] ?? 'application/octet-stream'); createReadStream(f).pipe(r);
@@ -24,6 +24,7 @@ await page.evaluate(async (jobs) => {
   const places = await (await fetch('/data/places.json')).json(), hero = Object.fromEntries(places.map((p) => [p.id, p.pano.yaw]));
   const save = async (name, b) => { const x = new Float32Array(b.length * 2), l = b.getChannelData(0), r = b.getChannelData(1); for (let i = 0; i < b.length; i++) { x[2 * i] = l[i]; x[2 * i + 1] = r[i]; } await fetch(`/${name}.f32`, { method: 'POST', body: x.buffer }); };
   async function render(design, seconds, { yaw = 0, solo, script, model = 'HRTF', reverb = true } = {}) {
+    if (design.silent) return new AudioBuffer({ numberOfChannels: 2, length: seconds * R, sampleRate: R });
     const ctx = new OfflineAudioContext(2, seconds * R, R);
     const s = createScene(ctx, design, library, { model, reverb, frugal: false, listener: { yaw, pitch: 0 }, output: ctx.destination });
     const res = await s.start(); for (const r of res) if (r.status === 'rejected') console.log('LOAD FAIL', r.reason);
@@ -34,8 +35,10 @@ await page.evaluate(async (jobs) => {
     const b = await ctx.startRendering(); s.dispose(); return b;
   }
   const turning = (from, to, seconds, step) => (ctx, s) => { for (let t = step; t < seconds; t += step) ctx.suspend(t).then(() => { s.turn({ yaw: from + ((to - from) * t) / seconds, pitch: 0 }); ctx.resume(); }); };
-  if (jobs.includes('levels')) for (const [id, d] of [...Object.entries(book.places), ...Object.entries(book.fallback).map(([k, v]) => ['~' + k, v])]) await save(`level.${id}`, await render(d, 40, { yaw: hero[id] ?? 0 }));
+  const still = (d) => ({ ...d, shots: [], bed: d.bed && { ...d.bed, breath: 0 }, sources: (d.sources ?? []).map((s) => ({ ...s, breath: 0 })) });
+  if (jobs.includes('levels')) for (const [id, d] of [...Object.entries(book.places), ...Object.entries(book.fallback).map(([k, v]) => ['~' + k, v])]) await save(`level.${id}`, await render(still(d), 66, { yaw: hero[id] ?? 0 }));
   if (jobs.includes('turn')) for (const [id, d] of Object.entries(book.places)) {
+    if (d.silent) continue;
     const only = { ...d, shots: [], bed: { ...d.bed, breath: 0 }, sources: (d.sources ?? []).map((s) => ({ ...s, breath: 0 })) };
     for (let i = 0; i < (d.sources?.length ?? 0); i++) await save(`turn.${id}.${i}`, await render(only, 36, { solo: `source${i}`, script: turning(0, 360, 36, 0.1), reverb: false }));
     await save(`turn.${id}.bed`, await render(only, 36, { solo: 'bed', script: turning(0, 360, 36, 0.1), reverb: false }));

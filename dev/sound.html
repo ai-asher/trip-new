@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sound bench</title>
+<style>
+  :root { color-scheme: dark; font: 14px/1.5 system-ui, sans-serif; }
+  body { margin: 0; background: #0d1014; color: #cfd6de; display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 100vh; }
+  main { display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+  #strip { height: 170px; background: #000 center / 100% 100% no-repeat; position: relative; cursor: ew-resize; touch-action: none; overflow: hidden; }
+  #window { position: absolute; top: 0; bottom: 0; width: 25%; border: 1px solid #fff9; box-shadow: 0 0 0 9999px #0008; transform: translateX(-50%); }
+  canvas { width: 100%; height: 100%; min-height: 380px; touch-action: none; cursor: grab; display: block; }
+  aside { padding: 16px; background: #14181e; overflow: auto; }
+  h2 { font-size: 12px; font-weight: 600; color: #8b97a5; margin: 18px 0 6px; } h2:first-child { margin-top: 0; }
+  select, button { font: inherit; color: inherit; background: #222932; border: 1px solid #333d49; border-radius: 6px; padding: 5px 9px; }
+  select { width: 100%; } button { cursor: pointer; margin: 0 4px 6px 0; } button[aria-pressed=true] { background: #d9e4f0; color: #111; }
+  input[type=range] { width: 100%; } .row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px; margin-bottom: 4px; } .row button { margin: 0; padding: 2px 8px; }
+  small { color: #8b97a5; display: block; } pre { font-size: 11px; white-space: pre-wrap; margin: 0; }
+  @media (max-width: 760px) { body { grid-template-columns: 1fr; } }
+</style>
+<main><div id="strip"><div id="window"></div></div><canvas id="compass" aria-label="Compass: drag to turn the listener"></canvas></main>
+<aside>
+  <h2>Place</h2><select id="place" aria-label="Place"></select><small id="note"></small>
+  <h2>Journey</h2><div id="journey"></div>
+  <h2>Layers</h2><div id="layers"></div>
+  <h2>Listener</h2>
+  <button id="spin" aria-pressed="false">Turn slowly</button><button id="mute" aria-pressed="false">Mute</button>
+  <label>Volume <input id="volume" type="range" min="0" max="1" step="0.01" value="1"></label>
+  <label>Panning <select id="spatial"><option value="auto">auto</option><option value="hrtf">HRTF (headphones)</option><option value="equalpower">equal power</option></select></label>
+  <h2>State</h2><pre id="state"></pre>
+</aside>
+<script type="module">
+import { createAmbience } from '../src/audio.js';
+const $ = (id) => document.getElementById(id), RAD = Math.PI / 180, wrap = (d) => ((d % 360) + 360) % 360;
+const [places, book] = await Promise.all(['places', 'sound'].map((n) => fetch(`../data/${n}.json`).then((r) => r.json())));
+const byId = Object.fromEntries(places.map((p) => [p.id, p])), events = [];
+let audio, place = byId[new URLSearchParams(location.search).get('place')] ?? places[0], view, solo = null, muted = new Set(), arc = 0;
+
+function engine() {
+  audio?.dispose();
+  audio = createAmbience({ spatial: $('spatial').value, onState: (e) => { events.push(e); if (events.length > 6) events.shift(); if (e === 'open') paintLayers(); } });
+  audio.setVolume(+$('volume').value);
+}
+const design = () => book.places[place.id] ?? book.fallback[place.ambience];
+const parts = () => { const d = design(); return d.silent ? [] : [['bed', d.bed], ...(d.sources ?? []).map((s, i) => [`source${i}`, s]), ...(d.shots ?? []).map((s, i) => [`shot${i}`, s])]; };
+function select(p) {
+  place = p; view = { yaw: p.pano.yaw, pitch: 0 }; solo = null; muted.clear();
+  $('place').value = p.id; $('strip').style.backgroundImage = `url("../${p.pano.preview}")`;
+  $('note').textContent = Object.entries(design().note ?? {}).map(([k, v]) => `${k}: ${v}`).join('  ');
+  paintLayers();
+}
+function look(yaw, pitch = view.pitch) { view = { yaw: wrap(yaw), pitch: Math.max(-85, Math.min(85, pitch)) }; audio.setListener(view); }
+function gates() { for (const [name, l] of Object.entries(audio.debug.scene?.layers ?? {})) l.gate.to(solo ? +(solo === name) : +!muted.has(name), 0.15); }
+function paintLayers() {
+  $('layers').replaceChildren(...parts().map(([name, s]) => {
+    const row = document.createElement('div'), label = document.createElement('span'); row.className = 'row'; label.textContent = `${name}: ${s.file}`; row.append(label);
+    for (const [text, on, act] of [['Solo', solo === name, () => { solo = solo === name ? null : name; }], ['Mute', muted.has(name), () => { muted.has(name) ? muted.delete(name) : muted.add(name); }]]) {
+      const b = document.createElement('button'); b.textContent = text; b.setAttribute('aria-pressed', on); b.onclick = () => { act(); paintLayers(); }; row.append(b);
+    }
+    return row;
+  }));
+  if (!parts().length) $('layers').textContent = 'Silent by design.';
+  gates();
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function journey(ms) {
+  const mine = ++arc; audio.enterOrbit(); await wait(5000); if (mine !== arc) return;
+  audio.descend(ms, place); await wait(ms); if (mine !== arc) return;
+  audio.arrive(place); audio.setListener(view); await wait(12000); if (mine !== arc) return;
+  audio.leave(); await wait(4000); if (mine === arc) audio.enterOrbit();
+}
+const hold = (fn) => () => { arc++; fn(); };
+for (const [text, fn] of [['Whole arc', () => journey(5000)], ['Orbit', hold(() => audio.enterOrbit())], ['Descend 5 s', hold(() => audio.descend(5000, place))], ['Descend 2.2 s', hold(() => audio.descend(2200, place))],
+  ['Arrive', hold(() => { audio.arrive(place); audio.setListener(view); })], ['Hop to next', hold(() => { select(places[(places.indexOf(place) + 1) % places.length]); audio.hop(place); })], ['Leave', hold(() => audio.leave())]]) {
+  const b = document.createElement('button'); b.textContent = text; b.onclick = () => { audio.unlock(); fn(); }; $('journey').append(b);
+}
+$('place').append(...places.map((p) => new Option(`${p.id}${book.places[p.id] ? '' : ' (fallback)'}`, p.id)));
+$('place').onchange = () => { audio.unlock(); arc++; select(byId[$('place').value]); audio.hop(place); };
+$('volume').oninput = () => audio.setVolume(+$('volume').value);
+$('spatial').onchange = () => { arc++; engine(); audio.unlock(); audio.arrive(place); audio.setListener(view); };
+for (const [id, act] of [['spin', () => {}], ['mute', (on) => { audio.setMuted(on); if (!on) audio.unlock(); }]]) $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); act(on); };
+for (const [el, k] of [[$('compass'), 0.4], [$('strip'), 0]]) {
+  let last = null;
+  el.onpointerdown = (e) => { el.setPointerCapture(e.pointerId); last = e; if (!k) look((e.offsetX / $('strip').clientWidth) * 360); };
+  el.onpointermove = (e) => { if (!last) return; k ? look(view.yaw - (e.clientX - last.clientX) * k, view.pitch + (e.clientY - last.clientY) * k) : look(((e.clientX - $('strip').getBoundingClientRect().left) / $('strip').clientWidth) * 360); last = e; };
+  el.onpointerup = el.onpointercancel = () => { last = null; };
+}
+document.addEventListener('visibilitychange', () => audio.setActive(!document.hidden));
+
+const g = $('compass').getContext('2d');
+let before = performance.now();
+(function frame(now) {
+  const dt = Math.min(0.1, (now - before) / 1000 || 0); before = now;
+  if ($('spin').getAttribute('aria-pressed') === 'true') look(view.yaw + dt * 20);
+  const c = $('compass'), w = c.clientWidth, h = c.clientHeight, dpr = devicePixelRatio;
+  if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+  g.setTransform(dpr, 0, 0, dpr, w / 2 * dpr, h / 2 * dpr); g.clearRect(-w / 2, -h / 2, w, h); g.font = '12px system-ui'; g.textAlign = 'center';
+  const R = Math.min(w, h) / 2 - 46, at = (yaw, r) => [Math.sin((yaw - view.yaw) * RAD) * r, -Math.cos((yaw - view.yaw) * RAD) * r];
+  g.strokeStyle = '#2b343f'; for (const r of [R / 3, (2 * R) / 3, R]) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+  g.fillStyle = '#6b7785'; for (let y = 0; y < 360; y += 30) { const [x, z] = at(y, R + 18); g.fillText(y, x, z + 4); }
+  g.fillStyle = '#ffffff10'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, R, -Math.PI * 0.75, -Math.PI * 0.25); g.fill();
+  for (const [name, s] of parts()) {
+    const heard = solo ? solo === name : !muted.has(name), kind = name.replace(/\d/, ''), col = { bed: '#7f9bb8', source: '#f0b35e', shot: '#8fd3a5' }[kind];
+    const [lo, hi] = Array.isArray(s.yaw) ? s.yaw : [s.yaw - (s.spread ?? 0) / 2, s.yaw + (s.spread ?? 0) / 2], r = kind === 'bed' ? R : Math.min(R, 24 + (Math.log10(s.distance) / 3.2) * (R - 24));
+    g.globalAlpha = heard ? 1 : 0.25; g.strokeStyle = g.fillStyle = col; g.lineWidth = 3;
+    g.beginPath(); g.arc(0, 0, r, (lo - view.yaw - 90) * RAD, (hi - view.yaw - 90) * RAD); g.stroke();
+    const [x, y] = at((lo + hi) / 2, r); g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); g.fillText(s.file + (kind === 'bed' ? ' (bed)' : ''), x, y - 10); g.globalAlpha = 1; g.lineWidth = 1;
+  }
+  g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -11); g.lineTo(7, 8); g.lineTo(-7, 8); g.fill();
+  $('window').style.left = `${view.yaw / 3.6}%`;
+  const d = audio.debug, m = d.library.stats();
+  $('state').textContent = `yaw ${view.yaw.toFixed(0)}  pitch ${view.pitch.toFixed(0)}\ncontext ${d.ctx?.state ?? 'not created'}  ${d.ctx?.sampleRate ?? ''}  ${d.model}\nplaying ${d.scene?.place.id ?? '-'}  voices ${d.scene?.nodes ?? 0}  leaving ${d.leaving}\ndecoded ${m.files} files, ${(m.bytes / 1048576).toFixed(0)} MB, pending ${m.pending}\n${events.join(' > ')}`;
+  requestAnimationFrame(frame);
+})(before, engine(), select(place));
+</script>
