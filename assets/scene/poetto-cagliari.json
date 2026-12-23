@@ -6,11 +6,11 @@
  ],
  "aux_b": "foam",
  "coverage": {
-  "water": 0.2598,
-  "sky": 0.4983,
+  "water": 0.2613,
+  "sky": 0.4968,
   "vegetation": 0.0042,
   "emissive": 0.0,
-  "foam": 0.0297
+  "foam": 0.0309
  },
  "empty": [
   "emissive"
@@ -36,5 +36,5 @@
   "depth": "haodongli/DA-2@0d55ccb5e46b"
  },
  "pipeline": "1.1",
- "stamp": "99c12e8c333cc762"
+ "stamp": "c8717514915ff5cc"
 }

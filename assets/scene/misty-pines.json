@@ -8,7 +8,7 @@
  "coverage": {
   "water": 0.0,
   "sky": 0.0728,
-  "vegetation": 0.6905,
+  "vegetation": 0.2156,
   "emissive": 0.0,
   "b": 0.0
  },
@@ -24,7 +24,9 @@
   "note": "relative scale; distance is radial from the camera"
  },
  "warnings": [],
- "overrides": [],
+ "overrides": [
+  "fix.json"
+ ],
  "source": {
   "file": "assets/pano/misty-pines.8k.webp",
   "sha256": "4d20aa764bff8bd8d1b98e9587f0173d97a639d403a649ba2dd86a3ec4acfeca"
@@ -36,5 +38,5 @@
   "depth": "haodongli/DA-2@0d55ccb5e46b"
  },
  "pipeline": "1.1",
- "stamp": "49b4862db6f83594"
+ "stamp": "6c96f5d784d7857e"
 }

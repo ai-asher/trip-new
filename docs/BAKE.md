@@ -12,7 +12,16 @@ tools/bake/.venv/bin/python tools/bake/zoom.py <id> <yaw> <pitch> [fov] [class] 
 
 One place takes 1.5 to 3 minutes on an M3 Max. `--force` rebuilds, `--no-sheet` skips the overview image.
 
-The virtual environment is not part of the repo. The current one is Python 3.12 with numpy 2.5.5, opencv-python-headless 5.1.0.95, pillow 13.0.0, torch 2.16.0, torchvision 0.29.2, transformers 5.27.1. Model weights come from Hugging Face; names and exact revisions are in `seg.py`, `depth.py` and every output `.json`.
+## Set up on a new machine
+
+```sh
+python3.12 -m venv tools/bake/.venv
+tools/bake/.venv/bin/pip install -r tools/bake/requirements.txt
+```
+
+The first bake downloads about 5 GB of model weights from Hugging Face into `~/.cache/huggingface`. No account is needed. It goes through `$https_proxy`; if huggingface.co is blocked, set `HF_ENDPOINT` to a mirror. Model names and exact revisions are in `seg.py`, `depth.py` and every output `.json`. The depth model's code is in `vendor/da2` (Apache-2.0).
+
+Tested on 23 December 2026: a clean clone with a new environment baked `paros` pixel for pixel the same as the committed files. That was on the same M3 Max; another GPU may round slightly differently.
 
 ## Output
 
@@ -41,6 +50,9 @@ Defaults are in `DEFAULTS` in `bake.py`. The ones used so far:
 
 - `abisko-rihtonjira`: snow streaks on the hill were taken for sky.
 - `arashiyama`: only the near bank moves, not the hillside across the river.
+- `misty-pines`: only the ground plants stir; trunks and crowns are cut out.
+- `poetto-cagliari`: dams and reeds between the salt pans; sun glare on the sea had been taken for sky.
+- `hulun-lake`, `lofoten-hamnoy`, `maunakea`, `south-pole`, `venice-molo`: small cuts, explained by the `note` in each file.
 - `shanghai-bund`: adds the thin strips of river between crowd and far bank, minus lamp posts and people.
 
 ## What each place was baked with
@@ -50,9 +62,9 @@ Defaults are in `DEFAULTS` in `bake.py`. The ones used so far:
 | Place | Settings | Overrides | Baked from |
 |---|---|---|---|
 | `taurus-littrow` | none: the recipe uses no mattes | | |
-| `south-pole` | `water: false`, `veg: false` |  | current file |
+| `south-pole` | `water: false`, `veg: false` | fix.json | current file |
 | `machapuchare` | `water: false` |  | current file |
-| `lofoten-hamnoy` | defaults |  | current file |
+| `lofoten-hamnoy` | defaults | fix.json | current file |
 | `zumsteinspitze` | `b: "snow"`, `skyFloor: -3.5` |  | older encoding |
 | `grenzgletscher` | `water: false`, `b: "snow"` |  | current file |
 | `fiamma-bregaglia` | `skyFloor: -4` |  | older encoding |
@@ -62,23 +74,23 @@ Defaults are in `DEFAULTS` in `bake.py`. The ones used so far:
 | `abisko-rihtonjira` | `b: "foam"`, `rapids: true` | fix.json | older encoding |
 | `arashiyama` | defaults | fix.json | older encoding |
 | `shanghai-bund` | `lights: true`, `lightFloor: -4` | river.json | current file |
-| `hulun-lake` | defaults |  | older encoding |
+| `hulun-lake` | defaults | fix.json | current file |
 | `medeu-almaty` | `water: false`, `b: "snow"` |  | older encoding |
 | `skazka-canyon` | defaults |  | current file |
 | `jeti-oguz` | defaults |  | current file |
-| `venice-molo` | `veg: false` |  | older encoding |
+| `venice-molo` | `veg: false` | fix.json | current file |
 | `paris-bir-hakeim` | defaults |  | older encoding |
 | `laon-cathedral` | `water: false`, `veg: false` |  | current file |
 | `loch-lomond` | defaults |  | older encoding |
 | `santorini-imerovigli` | defaults |  | current file |
 | `paros` | `b: "foam"` |  | current file |
-| `poetto-cagliari` | `b: "foam"` |  | older encoding |
+| `poetto-cagliari` | `b: "foam"` | fix.json | current file |
 | `goegap-night` | defaults |  | older encoding |
-| `misty-pines` | defaults |  | current file |
+| `misty-pines` | defaults | fix.json | current file |
 | `drakensberg-forest` | defaults |  | current file |
 | `table-mountain` | `skyFloor: -0.6` |  | older encoding |
 | `cape-of-good-hope` | `b: "foam"` |  | current file |
-| `maunakea` | `water: false`, `veg: false`, `skyFloor: -4` |  | current file |
+| `maunakea` | `water: false`, `veg: false`, `skyFloor: -4` | fix.json | current file |
 | `barranca-huentitan` | defaults |  | current file |
 | `volcan-yates` | `skyFloor: -45` |  | older encoding |
 | `heron-island` | `underwater: true`, `sky: false`, `veg: false`, `waterFloor: -4` |  | older encoding |
@@ -86,7 +98,7 @@ Defaults are in `DEFAULTS` in `bake.py`. The ones used so far:
 
 ### The "older encoding" places
 
-`--check` calls these 16 stale because the file hash changed. The mattes still fit: comparing the photo in each bake overview with the current file gave a shift of at most 0.02 px at 1280 px width and a correlation of at least 0.992. A new bake is optional. It would clear the warning, but look at the scene again afterwards. `obersee-glarus` and `taurus-littrow` are always listed as stale, because they have no mattes.
+`--check` calls these 13 stale because the file hash changed. The mattes still fit: comparing the photo in each bake overview with the current file gave a shift of at most 0.02 px at 1280 px width and a correlation of at least 0.992. A new bake is optional. It would clear the warning, but look at the scene again afterwards. `obersee-glarus` and `taurus-littrow` are always listed as stale, because they have no mattes.
 
 `laon-cathedral` has mattes that its recipe does not use (`masks: false`).
 

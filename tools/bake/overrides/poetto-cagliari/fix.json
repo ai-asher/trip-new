@@ -1,1 +1,7 @@
-[{"class": "water", "op": "sub", "stroke": [[196.8, -13.55], [204, -12.95], [212, -11.9]], "width": 0.4, "feather": 0.05, "note": "dam between the salt pans"}, {"class": "water", "op": "sub", "stroke": [[204, -7.3], [206.2, -8.2], [206, -9], [208.5, -10], [210, -11.3], [212, -12.2], [218, -14.5], [224, -16.8], [231, -19.8]], "width": 0.6, "feather": 0.05, "note": "reed bank"}, {"class": "water", "op": "sub", "stroke": [[208, -26.2], [211, -26.2], [221, -23.2], [231.5, -20.2]], "width": 0.6, "feather": 0.05, "note": "dam between the salt pans"}]
+[
+ {"class": "water", "op": "sub", "stroke": [[196.8, -13.55], [204, -12.95], [212, -11.9]], "width": 0.4, "feather": 0.05, "note": "dam between the salt pans"},
+ {"class": "water", "op": "sub", "stroke": [[204, -7.3], [206.2, -8.2], [206, -9], [208.5, -10], [210, -11.3], [212, -12.2], [218, -14.5], [224, -16.8], [231, -19.8]], "width": 0.6, "feather": 0.05, "note": "reed bank"},
+ {"class": "water", "op": "sub", "stroke": [[208, -26.2], [211, -26.2], [221, -23.2], [231.5, -20.2]], "width": 0.6, "feather": 0.05, "note": "dam between the salt pans"},
+ {"class": "sky", "op": "sub", "polygon": [[75, -1.7], [165, -1.7], [165, -12], [75, -12]], "feather": 0.08, "note": "sun glare on the sea was taken for sky"},
+ {"class": "water", "op": "add", "polygon": [[85, -1.7], [135, -1.7], [135, -6], [85, -6]], "feather": 0.08, "note": "same place: it is open sea"}
+]

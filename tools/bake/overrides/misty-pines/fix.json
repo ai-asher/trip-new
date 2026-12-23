@@ -1,0 +1,6 @@
+[
+ {"class": "veg", "op": "keep", "polygon": [[-20, -4], [40, -5], [62, -8], [95, -10], [130, -13], [235, -13], [265, -10], [300, -6], [340, -4], [380, -4], [380, -90], [-20, -90]], "feather": 0.6, "note": "only the ground plants stir; trunks and crowns stand still"},
+ {"class": "veg", "op": "sub", "stroke": [[167, 0], [167.5, -30]], "width": 9, "feather": 0.4, "note": "near trunk"},
+ {"class": "veg", "op": "sub", "stroke": [[207, 0], [207, -26]], "width": 7, "feather": 0.4, "note": "near trunk"},
+ {"class": "veg", "op": "sub", "stroke": [[273.2, -4], [274, -19]], "width": 8.5, "feather": 0.3, "note": "near trunk"}
+]
